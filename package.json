@@ -19,8 +19,10 @@
     "verify:sources": "NODE_USE_ENV_PROXY=1 tsx scripts/verify-sources.ts"
   },
   "dependencies": {
+    "@dagrejs/dagre": "^3.1.5",
     "@fontsource-variable/lexend": "^6.0.3",
     "@fontsource/gentium-book-plus": "^6.0.2",
+    "@xyflow/react": "^13.1.0",
     "lucide-react": "^1.98.0",
     "react": "^19.2.4",
     "react-dom": "^19.2.4",

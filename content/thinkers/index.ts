@@ -433,9 +433,9 @@ export const THINKERS: readonly ThinkerSummary[] = [
     region: 'England',
     topics: ['Computing', 'Mathematics', 'Innovation'],
     shortDescription:
-      'English mathematician recognized as the first computer programmer. Envisioned the potential of computing beyond calculation.',
+      'English mathematician who described how a computing machine could be programmed, and saw that it could work on more than numbers.',
     historicalContext:
-      'Living in Victorian England, Ada Lovelace worked with Charles Babbage on his Analytical Engine. Her notes on the machine included what is now recognized as the first computer algorithm. She uniquely understood that machines could manipulate symbols beyond mere numbers, envisioning creative computing a century before it existed.',
+      'Ada Lovelace worked with Charles Babbage on his Analytical Engine, which was never built. Her notes, published in 1843, include a table for calculating Bernoulli numbers that is often called the first computer program, though how much was her own work is disputed. She argued that the engine could act on symbols as well as numbers, but that it could not originate anything.',
   },
   {
     id: 'feynman',
@@ -465,7 +465,7 @@ export const THINKERS: readonly ThinkerSummary[] = [
     region: 'Germany and England',
     topics: ['Economics', 'Politics', 'Philosophy'],
     shortDescription:
-      'German philosopher, economist, and revolutionary socialist. Author of Das Kapital and The Communist Manifesto.',
+      'German philosopher, economist, and revolutionary socialist. Author of Das Kapital and, with Friedrich Engels, of The Communist Manifesto.',
     historicalContext:
       'Living during the brutal early Industrial Revolution, Marx witnessed the exploitation of workers, child labor, and extreme inequality. His analysis of capitalism, class struggle, and historical materialism profoundly influenced political thought and movements worldwide. His vision of a classless society inspired revolutions, though implementations diverged from his theories.',
   },

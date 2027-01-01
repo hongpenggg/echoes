@@ -1,7 +1,8 @@
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { Download, Trash2 } from 'lucide-react';
 import { useNavigate } from 'react-router';
 import { isComplete } from '../../domain/formats.js';
+import { lessonForReport } from '../../domain/learning.js';
 import type { DebateSession } from '../../domain/session.js';
 import { reopenDebate } from '../../services/debate/orchestrator.js';
 import { downloadFile, fileSlug, sessionToMarkdown } from '../../services/exportSession.js';
@@ -9,11 +10,14 @@ import { createSession, deleteSession, sessionTitle } from '../../services/sessi
 import { Button, ButtonLink, ConfirmDialog } from '../ui/index.js';
 import { Note } from './Note.js';
 
+const Lesson = lazy(() => import('./Lesson.js'));
+
 export function Actions({ session }: { session: DebateSession }) {
   const navigate = useNavigate();
   const [confirming, setConfirming] = useState(false);
   const file = fileSlug(sessionTitle(session));
   const active = session.status === 'active';
+  const lesson = lessonForReport(session);
 
   const again = () => {
     const next = createSession({
@@ -31,7 +35,6 @@ export function Actions({ session }: { session: DebateSession }) {
 
   return (
     <Note title="What next">
-      {/* Replay and argument map links belong in this row once those views exist. */}
       <div className="flex flex-wrap gap-3">
         {active ? (
           <ButtonLink to={`/debate/${session.id}`} variant="secondary">
@@ -53,7 +56,22 @@ export function Actions({ session }: { session: DebateSession }) {
         <Button variant="secondary" onClick={again}>
           Debate this again
         </Button>
+        {session.messages.length > 0 && (
+          <>
+            <ButtonLink to={`/debate/${session.id}/replay`} variant="secondary">
+              Replay the debate
+            </ButtonLink>
+            <ButtonLink to={`/debate/${session.id}/map`} variant="secondary">
+              Argument map
+            </ButtonLink>
+          </>
+        )}
       </div>
+      {lesson && (
+        <Suspense fallback={null}>
+          <Lesson {...lesson} />
+        </Suspense>
+      )}
       <div className="mt-4 flex flex-wrap gap-2">
         <Button
           variant="quiet"

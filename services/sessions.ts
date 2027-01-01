@@ -80,7 +80,12 @@ export function renameSession(id: string, title: string): void {
 
 export function deleteSession(id: string): void {
   sessionStore.update((all) => all.filter((s) => s.id !== id));
-  setDraft(id, '');
+  // Also the unsaved notes and rewrites, which are keyed by this debate.
+  draftStore.update((all) =>
+    Object.fromEntries(
+      Object.entries(all).filter(([key]) => key !== id && !key.startsWith(`${id}:`)),
+    ),
+  );
 }
 
 export function setDraft(id: string, text: string): void {

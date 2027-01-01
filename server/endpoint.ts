@@ -109,8 +109,10 @@ export function createEndpoint<Req extends z.ZodType, Raw extends z.ZodType, Out
     try {
       if (request.method !== 'POST') throw new ApiError('method_not_allowed');
       assertSameOrigin(request);
-      const verdict = await limiter.check(clientKey(request));
-      if (!verdict.allowed) {
+      // Mock replies cost nothing, and a test run makes many of them.
+      const unlimited = mockEnabled() && !deps.limiter;
+      const verdict = unlimited ? undefined : await limiter.check(clientKey(request));
+      if (verdict && !verdict.allowed) {
         const error = new ApiError('rate_limited');
         return json(errorBody(error, requestId), error.status, requestId, {
           'Retry-After': String(verdict.retryAfterSeconds),

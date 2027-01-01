@@ -245,9 +245,11 @@ export async function analyzeSession(sessionId: string, signal?: AbortSignal): P
 }
 
 export async function mapSession(sessionId: string, signal?: AbortSignal): Promise<void> {
+  // Stamped with this device's clock, like the messages it is compared with.
+  const updatedAt = Date.now();
   const map = await debateApi.argumentMap(requireSession(sessionId), signal);
   updateSession(sessionId, (s) => ({
     ...s,
-    argumentMap: { ...map, version: (s.argumentMap?.version ?? 0) + 1 },
+    argumentMap: { ...map, updatedAt, version: (s.argumentMap?.version ?? 0) + 1 },
   }));
 }

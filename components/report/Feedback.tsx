@@ -1,4 +1,4 @@
-import type { DebateSession } from '../../domain/session.js';
+import { argumentMessages, type DebateSession } from '../../domain/session.js';
 import { useAction } from '../../hooks/useAction.js';
 import { canEvaluate, evaluateSession } from '../../services/debate/orchestrator.js';
 import { Button, ErrorNotice, Working } from '../ui/index.js';
@@ -69,7 +69,15 @@ export function Feedback({ session, source }: { session: DebateSession; source: 
           </>
         )}
       </div>
-      <Findings evaluation={evaluation} source={source} />
+      <Findings
+        evaluation={evaluation}
+        source={source}
+        rewriteHref={(id) =>
+          argumentMessages(session).some((m) => m.id === id)
+            ? `/debate/${session.id}/replay?turn=${encodeURIComponent(id)}&rewrite=1`
+            : undefined
+        }
+      />
       <SkillProfile evaluation={evaluation} source={source} />
     </>
   );

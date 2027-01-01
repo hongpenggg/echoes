@@ -1,3 +1,4 @@
+import { ButtonLink } from '../ui/index.js';
 import type { DebateEvaluation, Finding } from '../../domain/evaluation.js';
 import { Note } from './Note.js';
 import { Quote, type Source } from './Quote.js';
@@ -22,7 +23,17 @@ function Item({
 }
 
 /** The reviewer's remarks, each beside the words it is about. Empty ones are left out. */
-export function Findings({ evaluation, source }: { evaluation: DebateEvaluation; source: Source }) {
+export function Findings({
+  evaluation,
+  source,
+  rewriteHref,
+}: {
+  evaluation: DebateEvaluation;
+  source: Source;
+  /** Where to rewrite a turn, for turns that can be rewritten. */
+  rewriteHref: (messageId: string) => string | undefined;
+}) {
+  const weakest = evaluation.weakest?.evidence.map((e) => rewriteHref(e.messageId)).find(Boolean);
   const notes: Array<[string, Finding[]]> = [
     ['Strongest argument', evaluation.strongest ? [evaluation.strongest] : []],
     ['Least supported argument', evaluation.weakest ? [evaluation.weakest] : []],
@@ -45,6 +56,11 @@ export function Findings({ evaluation, source }: { evaluation: DebateEvaluation;
                 size={i === 0 && title === 'Strongest argument' ? 'text-xl' : 'text-lg'}
               />
             ))}
+            {title === 'Least supported argument' && weakest && (
+              <ButtonLink to={weakest} variant="secondary" size="sm" className="sm:ml-6.5">
+                Rewrite this argument
+              </ButtonLink>
+            )}
           </div>
         </Note>
       ))}
