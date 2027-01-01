@@ -1,0 +1,13 @@
+{
+  // Vercel runs api/ as native ES modules without bundling, so relative imports
+  // need file extensions. NodeNext resolution makes a missing one a type error.
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "types": ["node"],
+    "paths": {}
+  },
+  "include": ["api", "server"]
+}

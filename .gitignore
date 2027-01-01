@@ -45,3 +45,6 @@ coverage/
 
 # Shell files
 *.sh
+.server-check/
+test-results/
+playwright-report/
