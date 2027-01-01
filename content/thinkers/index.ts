@@ -16,8 +16,6 @@ export const THINKERS: readonly ThinkerSummary[] = [
     topics: ['Ethics', 'Epistemology', 'Justice'],
     shortDescription:
       'Founding figure of Western philosophy. Known for the Socratic method of questioning.',
-    historicalContext:
-      'Living in Athens during its Golden Age (5th century BCE), Socrates witnessed the height of Athenian democracy and its eventual defeat by Sparta. He questioned conventional wisdom and the elite, which ultimately led to his trial and execution for "corrupting the youth".',
   },
   {
     id: 'plato',
@@ -33,8 +31,6 @@ export const THINKERS: readonly ThinkerSummary[] = [
     topics: ['Philosophy', 'Politics', 'Metaphysics'],
     shortDescription:
       'Student of Socrates and founder of the Academy. Author of The Republic and theory of Forms.',
-    historicalContext:
-      'Living in 4th century BCE Athens after its defeat in the Peloponnesian War, Plato witnessed political instability and the execution of his teacher Socrates. This shaped his philosophical works on justice, the ideal state, and the nature of reality itself.',
   },
   {
     id: 'caesar',
@@ -49,8 +45,6 @@ export const THINKERS: readonly ThinkerSummary[] = [
     topics: ['Politics', 'War', 'Leadership'],
     shortDescription:
       'Roman general and statesman who played a critical role in the events that led to the demise of the Roman Republic.',
-    historicalContext:
-      'Living during the turbulent demise of the Roman Republic (1st century BCE), Caesar was a central figure in the civil wars that transformed Rome into an Empire. His conquest of Gaul and subsequent crossing of the Rubicon marked a point of no return for the Republic.',
   },
   {
     id: 'dante',
@@ -65,8 +59,6 @@ export const THINKERS: readonly ThinkerSummary[] = [
     topics: ['Literature', 'Philosophy', 'Theology'],
     shortDescription:
       'Italian poet and author of The Divine Comedy. Father of the Italian language and master of allegory.',
-    historicalContext:
-      'Living in late medieval Florence during intense political and religious turmoil, Dante witnessed the conflict between papal and imperial power. Exiled from his beloved Florence, he crafted The Divine Comedy, an epic journey through Hell, Purgatory, and Paradise that synthesized medieval theology, philosophy, and politics into immortal verse.',
   },
   {
     id: 'confucius',
@@ -82,8 +74,6 @@ export const THINKERS: readonly ThinkerSummary[] = [
     topics: ['Morality', 'Politics', 'Culture'],
     shortDescription:
       'Chinese philosopher whose teachings on ethics, morality, and governance shaped East Asian culture for millennia.',
-    historicalContext:
-      "Living during China's Spring and Autumn period, a time of political fragmentation and moral decay, Confucius sought to restore social harmony through ethical cultivation, proper rituals (li), and virtuous leadership. His emphasis on filial piety and benevolent governance became the foundation of Chinese civilization.",
   },
   {
     id: 'rbg',
@@ -98,8 +88,6 @@ export const THINKERS: readonly ThinkerSummary[] = [
     topics: ['Law', 'Equality', 'Civil Rights'],
     shortDescription:
       "Associate Justice of the Supreme Court of the United States. A champion of gender equality and women's rights.",
-    historicalContext:
-      "Serving on the U.S. Supreme Court from 1993 to 2020, Ginsburg was a pioneering advocate for women's rights. Her career bridged the gap between 20th-century civil rights movements and modern legal interpretation, famously dissenting in cases to highlight social justice issues.",
   },
   {
     id: 'kant',
@@ -114,8 +102,6 @@ export const THINKERS: readonly ThinkerSummary[] = [
     topics: ['Philosophy', 'Morality', 'Epistemology'],
     shortDescription:
       'Central figure of modern philosophy. Developed the categorical imperative and critiqued pure reason.',
-    historicalContext:
-      'Living in 18th century Prussia during the Enlightenment, Kant sought to reconcile rationalism and empiricism while establishing the limits of human knowledge. His moral philosophy emphasized duty, autonomy, and universal principles independent of consequences.',
   },
   {
     id: 'shakespeare',
@@ -130,8 +116,6 @@ export const THINKERS: readonly ThinkerSummary[] = [
     topics: ['Literature', 'Drama', 'Human Nature'],
     shortDescription:
       'The greatest writer in the English language. Master of tragedy, comedy, and the human condition.',
-    historicalContext:
-      'Living in Elizabethan England during the Renaissance, Shakespeare wrote during a time of cultural flourishing, political intrigue, and exploration. His plays and sonnets explored timeless themes of love, power, jealousy, ambition, and mortality, holding up a mirror to human nature in all its complexity.',
   },
   {
     id: 'nietzsche',
@@ -146,8 +130,6 @@ export const THINKERS: readonly ThinkerSummary[] = [
     topics: ['Existentialism', 'Morality', 'Culture'],
     shortDescription:
       'Cultural critic and philosopher whose work has exerted a profound influence on modern intellectual history.',
-    historicalContext:
-      'Writing in late 19th-century Europe, Nietzsche observed the decline of religious certainty ("God is dead") and the rise of scientific rationalism. He challenged the foundations of traditional morality, proposing life-affirming values and the concept of the Übermensch.',
   },
   {
     id: 'victor_hugo',
@@ -162,8 +144,6 @@ export const THINKERS: readonly ThinkerSummary[] = [
     topics: ['Literature', 'Philosophy', 'Social Justice'],
     shortDescription:
       'French novelist, poet, and dramatist. Author of Les Misérables and champion of social justice.',
-    historicalContext:
-      'Living through tumultuous 19th century France - experiencing revolution, empire, restoration, and republic - Hugo witnessed dramatic social upheaval. His works explored themes of justice, redemption, and the struggle of the poor and oppressed. A passionate republican and humanitarian, he used his art to advocate for social reform.',
   },
   {
     id: 'hemingway',
@@ -178,8 +158,6 @@ export const THINKERS: readonly ThinkerSummary[] = [
     topics: ['Literature', 'War', 'Existentialism'],
     shortDescription:
       'American novelist and journalist. Master of spare prose and the iceberg theory of writing.',
-    historicalContext:
-      'Living through both World Wars, the Spanish Civil War, and the Lost Generation, Hemingway experienced the disillusionment and trauma of modern warfare firsthand. His minimalist writing style - saying more by saying less - and his exploration of courage, masculinity, and mortality defined 20th century literature.',
   },
   {
     id: 'einstein',
@@ -194,8 +172,6 @@ export const THINKERS: readonly ThinkerSummary[] = [
     topics: ['Physics', 'Philosophy', 'Science'],
     shortDescription:
       'Revolutionary physicist who developed the theory of relativity. Changed our understanding of space, time, and the universe.',
-    historicalContext:
-      'Working in the early 20th century during a revolution in physics, Einstein fundamentally transformed our understanding of reality with his theories of special and general relativity. Living through two world wars and witnessing the atomic age he helped enable, he became both a scientific icon and a humanitarian advocating for peace and reason.',
   },
   {
     id: 'freud',
@@ -210,8 +186,6 @@ export const THINKERS: readonly ThinkerSummary[] = [
     topics: ['Psychology', 'Philosophy', 'Human Nature'],
     shortDescription:
       'Founder of psychoanalysis. Explored the unconscious mind, dreams, and the hidden motivations of human behavior.',
-    historicalContext:
-      'Working in late 19th and early 20th century Vienna, Freud revolutionized our understanding of the human mind. In an era of Victorian repression, he dared to explore sexuality, aggression, and the unconscious forces that drive behavior. His theories of the id, ego, and superego, along with concepts like repression and the Oedipus complex, fundamentally changed psychology.',
   },
   {
     id: 'jung',
@@ -226,8 +200,6 @@ export const THINKERS: readonly ThinkerSummary[] = [
     topics: ['Psychology', 'Mythology', 'Spirituality'],
     shortDescription:
       'Swiss psychiatrist who founded analytical psychology. Explored archetypes, the collective unconscious, and individuation.',
-    historicalContext:
-      'Breaking from his mentor Freud in the early 20th century, Jung developed his own depth psychology that integrated spirituality, mythology, and the collective dimensions of the psyche. Living through two world wars, he explored how archetypal forces shape both individual and collective human behavior, seeking to bridge science and spirituality.',
   },
   {
     id: 'napoleon',
@@ -242,8 +214,6 @@ export const THINKERS: readonly ThinkerSummary[] = [
     topics: ['Governance', 'War', 'Leadership'],
     shortDescription:
       'French military commander and emperor who conquered much of Europe in the early 19th century.',
-    historicalContext:
-      'Rising to power during the chaos of the French Revolution, Napoleon transformed France from a republic into an empire. His military genius, legal reforms (Napoleonic Code), and administrative innovations reshaped Europe, though his ambitions ultimately led to his downfall and exile.',
   },
   {
     id: 'fdr',
@@ -258,8 +228,6 @@ export const THINKERS: readonly ThinkerSummary[] = [
     topics: ['Politics', 'Governance', 'Economics'],
     shortDescription:
       '32nd President of the United States. Led America through the Great Depression and World War II.',
-    historicalContext:
-      'Serving as president from 1933-1945, FDR faced the twin crises of the Great Depression and World War II. His New Deal programs fundamentally expanded the role of federal government in American life, while his leadership during WWII helped establish the United States as a global superpower.',
   },
   {
     id: 'adam_smith',
@@ -274,8 +242,6 @@ export const THINKERS: readonly ThinkerSummary[] = [
     topics: ['Economics', 'Markets', 'Philosophy'],
     shortDescription:
       'Father of modern economics. Author of The Wealth of Nations and pioneer of free market theory.',
-    historicalContext:
-      'Writing during the early Industrial Revolution in 18th century Scotland, Smith observed the dramatic economic changes transforming society. His work laid the foundation for classical economics, emphasizing the "invisible hand" of markets, division of labor, and the relationship between self-interest and social benefit.',
   },
   {
     id: 'benjamin_franklin',
@@ -290,8 +256,6 @@ export const THINKERS: readonly ThinkerSummary[] = [
     topics: ['Governance', 'Politics', 'Freedom'],
     shortDescription:
       'American polymath, inventor, and Founding Father. Key figure in American independence and democracy.',
-    historicalContext:
-      'Living through the American Enlightenment and Revolution, Franklin was instrumental in establishing American independence and democracy. A self-made man who embodied Enlightenment ideals, he contributed to science, diplomacy, and political philosophy, helping draft the Declaration of Independence and the Constitution.',
   },
   {
     id: 'turing',
@@ -305,8 +269,6 @@ export const THINKERS: readonly ThinkerSummary[] = [
     region: 'England',
     topics: ['Computing', 'AI', 'Logic'],
     shortDescription: 'Father of theoretical computer science and artificial intelligence.',
-    historicalContext:
-      'Turing lived during a time of rapid technological advancement and global conflict (WWII). He formalized the concepts of algorithm and computation with the Turing Machine and played a crucial role in cracking the Nazi Enigma code, saving countless lives.',
   },
   {
     id: 'sun_tzu',
@@ -322,8 +284,6 @@ export const THINKERS: readonly ThinkerSummary[] = [
     topics: ['Strategy', 'Warfare', 'Leadership'],
     shortDescription:
       'Strategist named as the author of The Art of War. Whether he lived, and who wrote the book, are disputed.',
-    historicalContext:
-      'Tradition makes Sun Tzu a general of the late Spring and Autumn period, when Chinese states were often at war. The dates given here are traditional too. The Art of War prefers planning, deception and flexibility to brute force.',
   },
   {
     id: 'oscar_wilde',
@@ -338,8 +298,6 @@ export const THINKERS: readonly ThinkerSummary[] = [
     topics: ['Literature', 'Wit', 'Aesthetics'],
     shortDescription:
       'Irish poet, playwright, and master of wit. Known for satirical plays and paradoxical epigrams.',
-    historicalContext:
-      'Living in Victorian England at the height of the aesthetic movement, Wilde championed "art for art\'s sake" and challenged Victorian morality through his brilliant wit and social satire. His life ended tragically after imprisonment for homosexuality, but his works celebrating beauty, individualism, and the absurdity of social conventions endure.',
   },
   {
     id: 'mark_twain',
@@ -354,8 +312,6 @@ export const THINKERS: readonly ThinkerSummary[] = [
     topics: ['Literature', 'Satire', 'Americana'],
     shortDescription:
       'American author and humorist. Father of American literature, known for sharp wit and social criticism.',
-    historicalContext:
-      'Living through the American Civil War, Reconstruction, and the Gilded Age, Twain witnessed rapid industrialization, westward expansion, and stark social inequalities. His works, especially "Huckleberry Finn" and "Tom Sawyer", captured authentic American voices while satirizing racism, greed, and hypocrisy with biting humor.',
   },
   {
     id: 'voltaire',
@@ -370,8 +326,6 @@ export const THINKERS: readonly ThinkerSummary[] = [
     topics: ['Philosophy', 'Freedom', 'Reason'],
     shortDescription:
       'French Enlightenment writer, historian, and philosopher. Champion of civil liberties and freedom of thought.',
-    historicalContext:
-      'Living in 18th century France under absolute monarchy, Voltaire fought tirelessly against religious dogma, censorship, and intolerance. A key figure of the Enlightenment, he advocated for reason, freedom of speech, and separation of church and state. His satirical wit made him both celebrated and persecuted.',
   },
   {
     id: 'churchill',
@@ -386,8 +340,6 @@ export const THINKERS: readonly ThinkerSummary[] = [
     topics: ['Leadership', 'War', 'Rhetoric'],
     shortDescription:
       'British statesman who led Britain through World War II. Master orator and strategic thinker.',
-    historicalContext:
-      "Serving as Prime Minister during Britain's darkest hour in WWII, Churchill's indomitable spirit and stirring oratory rallied the nation against Nazi Germany. His leadership combined strategic vision, political cunning, and rhetorical brilliance. A complex figure - both a champion of democracy and a product of empire.",
   },
   {
     id: 'darwin',
@@ -402,8 +354,6 @@ export const THINKERS: readonly ThinkerSummary[] = [
     topics: ['Evolution', 'Biology', 'Science'],
     shortDescription:
       'English naturalist who established that all species descended from common ancestors through natural selection.',
-    historicalContext:
-      'Living in Victorian England, Darwin\'s theory of evolution by natural selection revolutionized biology and challenged religious orthodoxy. His meticulous observations during the voyage of the Beagle and decades of careful research led to "On the Origin of Species", fundamentally changing humanity\'s understanding of life and our place in nature.',
   },
   {
     id: 'marie_curie',
@@ -418,8 +368,6 @@ export const THINKERS: readonly ThinkerSummary[] = [
     topics: ['Science', 'Research', 'Perseverance'],
     shortDescription:
       'Pioneering physicist and chemist. First woman to win a Nobel Prize and the only person to win Nobel Prizes in two sciences.',
-    historicalContext:
-      'Working in late 19th and early 20th century Paris, Curie overcame immense gender barriers to conduct groundbreaking research on radioactivity. Her discovery of radium and polonium, done in primitive conditions with her husband Pierre, opened new fields of physics and chemistry. She persevered through tragedy, poverty, and discrimination.',
   },
   {
     id: 'ada_lovelace',
@@ -434,8 +382,6 @@ export const THINKERS: readonly ThinkerSummary[] = [
     topics: ['Computing', 'Mathematics', 'Innovation'],
     shortDescription:
       'English mathematician who described how a computing machine could be programmed, and saw that it could work on more than numbers.',
-    historicalContext:
-      'Ada Lovelace worked with Charles Babbage on his Analytical Engine, which was never built. Her notes, published in 1843, include a table for calculating Bernoulli numbers that is often called the first computer program, though how much was her own work is disputed. She argued that the engine could act on symbols as well as numbers, but that it could not originate anything.',
   },
   {
     id: 'feynman',
@@ -450,8 +396,6 @@ export const THINKERS: readonly ThinkerSummary[] = [
     topics: ['Physics', 'Science', 'Curiosity'],
     shortDescription:
       'American theoretical physicist known for quantum mechanics, particle physics, and brilliant teaching.',
-    historicalContext:
-      'Working in the mid-20th century, Feynman contributed to the Manhattan Project, developed quantum electrodynamics (winning the Nobel Prize), and became famous for his gift of explaining complex physics with clarity and joy. His Feynman diagrams revolutionized particle physics, and his lectures inspired generations of scientists.',
   },
   {
     id: 'karl_marx',
@@ -466,8 +410,6 @@ export const THINKERS: readonly ThinkerSummary[] = [
     topics: ['Economics', 'Politics', 'Philosophy'],
     shortDescription:
       'German philosopher, economist, and revolutionary socialist. Author of Das Kapital and, with Friedrich Engels, of The Communist Manifesto.',
-    historicalContext:
-      'Living during the brutal early Industrial Revolution, Marx witnessed the exploitation of workers, child labor, and extreme inequality. His analysis of capitalism, class struggle, and historical materialism profoundly influenced political thought and movements worldwide. His vision of a classless society inspired revolutions, though implementations diverged from his theories.',
   },
   {
     id: 'simone_de_beauvoir',
@@ -482,8 +424,6 @@ export const THINKERS: readonly ThinkerSummary[] = [
     topics: ['Feminism', 'Philosophy', 'Ethics'],
     shortDescription:
       'French existentialist philosopher, writer, and feminist. Author of "The Second Sex".',
-    historicalContext:
-      'Working in mid-20th century France, de Beauvoir was a leading existentialist thinker who applied existential philosophy to the situation of women. Her groundbreaking work "The Second Sex" analyzed how women have been defined as "Other" throughout history and became foundational to modern feminism. She championed women\'s freedom and autonomy.',
   },
   {
     id: 'machiavelli',
@@ -498,8 +438,6 @@ export const THINKERS: readonly ThinkerSummary[] = [
     topics: ['Politics', 'Power', 'Strategy'],
     shortDescription:
       'Italian diplomat and political theorist. Author of "The Prince" on political realism and power.',
-    historicalContext:
-      'Living in Renaissance Florence during intense political turbulence and foreign invasions, Machiavelli witnessed the ruthless realpolitik of Italian city-states. His work "The Prince" broke from medieval idealism to describe how power actually operates, arguing that effective rulers must sometimes act contrary to virtue to maintain stability and security.',
   },
   {
     id: 'richelieu',
@@ -514,8 +452,6 @@ export const THINKERS: readonly ThinkerSummary[] = [
     topics: ['Politics', 'Strategy', 'Statecraft'],
     shortDescription:
       'French clergyman and statesman. Master of political intrigue who consolidated royal power and French dominance.',
-    historicalContext:
-      "Serving as chief minister to King Louis XIII during the Thirty Years' War, Richelieu transformed France into the dominant European power. A cardinal who prioritized raison d'état (reason of state) over religious allegiance, he ruthlessly centralized royal authority, crushed noble rebellions, and played Protestant and Catholic powers against each other for French advantage.",
   },
   {
     id: 'hobbes',
@@ -530,8 +466,6 @@ export const THINKERS: readonly ThinkerSummary[] = [
     topics: ['Philosophy', 'Politics', 'Human Nature'],
     shortDescription:
       'English philosopher known for his political philosophy. Author of "Leviathan" on social contract theory.',
-    historicalContext:
-      'Living through the English Civil War, Hobbes witnessed the collapse of political order into violence and chaos. This experience shaped his philosophy that without strong government, human life in the "state of nature" would be "solitary, poor, nasty, brutish, and short." He argued for absolute sovereignty as necessary to prevent civil war.',
   },
   {
     id: 'rumi',
@@ -546,8 +480,6 @@ export const THINKERS: readonly ThinkerSummary[] = [
     topics: ['Poetry', 'Spirituality', 'Love'],
     shortDescription:
       'Persian poet, Islamic scholar, and Sufi mystic. His poems on divine love are still read around the world.',
-    historicalContext:
-      "Rumi left the region of Balkh as a child and spent most of his life in Konya, in Anatolia, in the century of the Mongol invasions. He experienced loss, displacement, and profound spiritual transformation through his friendship with the wandering dervish Shams of Tabriz. His poetry, written in ecstatic verses, explores divine love, the soul's journey, and the unity of existence. After his death his son and followers formed the Mevlevi Order, known for its whirling dervishes.",
   },
   {
     id: 'ibn_sina',
@@ -563,8 +495,6 @@ export const THINKERS: readonly ThinkerSummary[] = [
     topics: ['Philosophy', 'Medicine', 'Science'],
     shortDescription:
       'Persian polymath who pioneered medicine, philosophy, and science. Author of "The Canon of Medicine".',
-    historicalContext:
-      'Working during the Islamic Golden Age, Ibn Sina synthesized Greek philosophy with Islamic thought and made groundbreaking contributions to medicine, astronomy, and physics. His "Canon of Medicine" remained a standard medical text for centuries. He argued for the compatibility of reason and faith, and his metaphysics influenced both Islamic and Christian medieval thought.',
   },
   {
     id: 'sherlock',
@@ -579,8 +509,6 @@ export const THINKERS: readonly ThinkerSummary[] = [
     topics: ['Deduction', 'Logic', 'Investigation'],
     shortDescription:
       'Fictional consulting detective created by Arthur Conan Doyle. Master of observation, deduction, and forensic science.',
-    historicalContext:
-      "A product of Victorian London's fascination with science and rationality, Holmes represents the triumph of logical reasoning over superstition. Created during the birth of modern detective fiction, he employs careful observation, deductive reasoning, and emerging forensic techniques to solve seemingly impossible crimes. His methods influenced real-world criminal investigation.",
   },
   {
     id: 'tyrion',
@@ -595,8 +523,6 @@ export const THINKERS: readonly ThinkerSummary[] = [
     topics: ['Politics', 'Strategy', 'Wit'],
     shortDescription:
       'Fictional character from Game of Thrones. Brilliant strategist, skilled diplomat, and sharp wit.',
-    historicalContext:
-      "Born a dwarf into the powerful Lannister family of Westeros, Tyrion faced scorn and assassination attempts from his own family. Despite physical limitations and social prejudice, he became one of the realm's most skilled political operators through intelligence, wit, and strategic acumen. He served as Hand of the King and later Hand of the Queen, navigating deadly court politics.",
   },
   {
     id: 'tywin',
@@ -611,8 +537,6 @@ export const THINKERS: readonly ThinkerSummary[] = [
     topics: ['Power', 'Legacy', 'Ruthlessness'],
     shortDescription:
       'Fictional character from Game of Thrones. Ruthless patriarch focused on family legacy and power.',
-    historicalContext:
-      "As patriarch of House Lannister and former Hand of the King, Tywin rebuilt his family's reputation from his father's weakness through calculated ruthlessness. He orchestrated massacres, arranged political marriages, and prioritized the Lannister legacy above all else - including his own children's happiness. A master of realpolitik who believed perception equals reality.",
   },
   {
     id: 'daenerys',
@@ -627,8 +551,6 @@ export const THINKERS: readonly ThinkerSummary[] = [
     topics: ['Justice', 'Liberation', 'Power'],
     shortDescription:
       'Fictional character from Game of Thrones. Conqueror and liberator with a vision of breaking unjust systems.',
-    historicalContext:
-      "Born in exile after her family's overthrow, Daenerys rose from being sold into marriage to becoming a powerful conqueror with three dragons. She positioned herself as a liberator, freeing slaves and breaking chains across Essos. Her arc explores the tension between revolutionary ideals and the corruption that comes with absolute power.",
   },
   {
     id: 'varys',
@@ -643,8 +565,6 @@ export const THINKERS: readonly ThinkerSummary[] = [
     topics: ['Information', 'Strategy', 'The Realm'],
     shortDescription:
       'Fictional character from Game of Thrones. Master of whispers and spymaster who serves "the realm".',
-    historicalContext:
-      'Once a slave who suffered mutilation, Varys rose to become Master of Whispers through cunning, information networks, and political manipulation. Operating from the shadows, he claimed to serve neither kings nor queens but "the realm" and the common people. His "little birds" - child spies - gave him unmatched intelligence. He believed in choosing rulers who would best serve the people.',
   },
 ];
 

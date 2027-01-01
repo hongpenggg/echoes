@@ -75,6 +75,15 @@ export default function AcademyPage() {
         </ButtonLink>
       </Section>
 
+      <Section title="Historical simulations">
+        <p className="measure text-mist">
+          Make a hard decision from history with only what could be known at the time.
+        </p>
+        <ButtonLink to="/simulations" variant="secondary" className="mt-4">
+          Open the simulations
+        </ButtonLink>
+      </Section>
+
       <Reference />
     </Page>
   );

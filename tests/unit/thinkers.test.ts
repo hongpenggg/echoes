@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { THINKERS, getThinker } from '../../content/thinkers/index.js';
-import { PERSONA_GUIDANCE } from '../../content/thinkers/guidance.js';
+import { getProfile } from '../../content/thinkers/profiles/index.js';
 import { DEBATE_TOPICS, OPENING_QUESTIONS, debateTopicSchema } from '../../content/topics.js';
 import { thinkerSummarySchema } from '../../domain/thinkers.js';
 
@@ -58,7 +58,7 @@ describe('thinkers', () => {
 
   it.each(THINKERS.map((t) => [t.id, t] as const))('%s is a valid record', (id, t) => {
     expect(thinkerSummarySchema.strict().safeParse(t).error?.issues).toBeUndefined();
-    expect(PERSONA_GUIDANCE[id]).toBeTruthy();
+    expect(getProfile(id)?.debateGuidance.style).toBeTruthy();
     if (t.category === 'fictional_character') {
       expect(t.fictionalOrigin).toBeTruthy();
       expect(t.birthYear).toBeNull();

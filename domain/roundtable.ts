@@ -113,7 +113,9 @@ export const roundtableSessionSchema = z.object({
 });
 export type RoundtableSession = z.infer<typeof roundtableSessionSchema>;
 
-type SpeakerState = Pick<RoundtableSession, 'participants' | 'messages' | 'claims' | 'style'>;
+type SpeakerState = Pick<RoundtableSession, 'participants' | 'claims' | 'style'> & {
+  messages: ReadonlyArray<Omit<RoundtableMessage, 'timestamp'>>;
+};
 
 /**
  * Chooses the next speaker. In order: someone the user addressed; anyone who

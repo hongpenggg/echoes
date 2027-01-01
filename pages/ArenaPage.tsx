@@ -15,7 +15,7 @@ import {
   type SetupForm,
 } from '../components/arena/setup.js';
 import { TopicField } from '../components/arena/TopicField.js';
-import { Page, Section, SelectField, TextField } from '../components/ui/index.js';
+import { ButtonLink, Page, Section, SelectField, TextField } from '../components/ui/index.js';
 import { getThinker } from '../content/thinkers/index.js';
 import { DEBATE_FORMAT_IDS, DIFFICULTIES, DIFFICULTY_META, FORMATS } from '../domain/formats.js';
 import { LIMITS } from '../domain/limits.js';
@@ -160,6 +160,23 @@ export default function ArenaPage() {
       lead="Choose a topic and start. Everything else already has a sensible setting."
     >
       <Setup key={params.toString()} params={params} />
+      <Section title="More than one voice">
+        <p className="measure mb-4 text-mist">
+          At a roundtable, two to five thinkers discuss one question and answer each other. You step
+          in when you like.
+        </p>
+        <ButtonLink to="/roundtable" variant="secondary">
+          Set up a roundtable
+        </ButtonLink>
+      </Section>
+      <Section title="A decision from history">
+        <p className="measure mb-4 text-mist">
+          Take a place inside a real decision and choose with only what could be known then.
+        </p>
+        <ButtonLink to="/simulations" variant="secondary">
+          Open the simulations
+        </ButtonLink>
+      </Section>
     </Page>
   );
 }

@@ -6,6 +6,17 @@ argument rested on. Live at [echoesofwisdom.vercel.app](https://echoesofwisdom.v
 Every persona is an AI simulation. Replies can be wrong and are never quotations. Words shown as
 documented come from a checked source, in a different typeface.
 
+## What is in it
+
+- **Arena**: five debate formats, a report that quotes the words it judges, an argument map, replay and
+  rewriting. At a roundtable, two to five thinkers answer each other.
+- **Library**: 40 figures with sourced profiles, a comparison page and a map of intellectual connections.
+- **Academy**: 31 lessons, 20 fallacies, a daily challenge and two historical simulations.
+- **Journey**: saved debates, skills over time, a journal and a belief timeline.
+
+Profiles, lessons and simulations were drafted with AI help. Quotations are checked against the
+editions they cite, but no historian has reviewed the content, and profiles and simulations say so.
+
 ## Run it
 
 Needs Node 22 or later.
@@ -56,8 +67,9 @@ Settings. GitHub Pages is no longer used, because it cannot run the API.
 
 ## Your data
 
-Debates stay in the browser's local storage. There are no accounts. Text is sent to the AI service
-only to produce a reply, analysis or feedback. Journey has a backup download and a delete button.
+Everything stays in the browser's local storage. There are no accounts. Debate and roundtable text goes
+to the AI service only to produce a reply, analysis or feedback. The journal, beliefs and simulations
+are never sent, and a test keeps it that way. Journey has a backup download and a delete button.
 
 ## More
 

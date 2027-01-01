@@ -1,16 +1,20 @@
 import type { ReactNode } from 'react';
 import { BookOpen, GraduationCap, House, Route as Path, Swords } from 'lucide-react';
-import { NavLink, useLocation } from 'react-router';
+import { Link, useLocation } from 'react-router';
 import { useStorageStatus } from '../../services/persistence/store.js';
 import { Notice } from '../ui/index.js';
 
 const NAV = [
   { to: '/', label: 'Home', icon: House },
-  { to: '/arena', label: 'Arena', icon: Swords },
-  { to: '/library', label: 'Library', icon: BookOpen },
-  { to: '/academy', label: 'Academy', icon: GraduationCap },
+  { to: '/arena', label: 'Arena', icon: Swords, also: '/roundtable' },
+  { to: '/library', label: 'Library', icon: BookOpen, also: '/compare' },
+  { to: '/academy', label: 'Academy', icon: GraduationCap, also: '/simulations' },
   { to: '/journey', label: 'Journey', icon: Path },
 ];
+
+/** `also` is a page outside the section's own address that belongs to it. */
+const isWithin = (pathname: string, ...sections: (string | undefined)[]) =>
+  sections.some((s) => s && (pathname === s || pathname.startsWith(`${s}/`)));
 
 function Wordmark() {
   return (
@@ -58,42 +62,37 @@ export function AppShell({ children }: { children: ReactNode }) {
       {!focused && (
         <header className="lg:fixed lg:inset-y-0 lg:left-0 lg:w-52 lg:border-r lg:border-line">
           <div className="px-5 pt-5 lg:px-6 lg:pt-7">
-            <NavLink to="/" aria-label="Echoes, home" className="inline-block">
+            <Link to="/" aria-label="Echoes, home" className="inline-block">
               <Wordmark />
-            </NavLink>
+            </Link>
           </div>
           <nav
             aria-label="Main"
             className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-ink pb-[env(safe-area-inset-bottom)] lg:static lg:mt-9 lg:border-0 lg:px-3"
           >
             <ul className="flex justify-around lg:block lg:space-y-1">
-              {NAV.map(({ to, label, icon: Icon }) => (
-                <li key={to} className="min-w-0 flex-1 lg:flex-none">
-                  <NavLink
-                    to={to}
-                    end={to === '/'}
-                    className={({ isActive }) =>
-                      `flex min-h-14 flex-col items-center justify-center gap-0.5 rounded-md text-xs transition-colors focus-visible:-outline-offset-2 lg:min-h-11 lg:flex-row lg:justify-start lg:gap-3 lg:px-3 lg:text-sm ${
-                        isActive
-                          ? 'font-medium text-chalk lg:bg-rise'
-                          : 'text-mist hover:text-chalk'
-                      }`
-                    }
-                  >
-                    {({ isActive }) => (
-                      <>
-                        <Icon
-                          size={20}
-                          strokeWidth={isActive ? 2.2 : 1.6}
-                          className={isActive ? 'text-beam' : ''}
-                          aria-hidden="true"
-                        />
-                        {label}
-                      </>
-                    )}
-                  </NavLink>
-                </li>
-              ))}
+              {NAV.map(({ to, label, icon: Icon, also }) => {
+                const active = to === '/' ? pathname === '/' : isWithin(pathname, to, also);
+                return (
+                  <li key={to} className="min-w-0 flex-1 lg:flex-none">
+                    <Link
+                      to={to}
+                      aria-current={active ? 'page' : undefined}
+                      className={`flex min-h-14 flex-col items-center justify-center gap-0.5 rounded-md text-xs transition-colors focus-visible:-outline-offset-2 lg:min-h-11 lg:flex-row lg:justify-start lg:gap-3 lg:px-3 lg:text-sm ${
+                        active ? 'font-medium text-chalk lg:bg-rise' : 'text-mist hover:text-chalk'
+                      }`}
+                    >
+                      <Icon
+                        size={20}
+                        strokeWidth={active ? 2.2 : 1.6}
+                        className={active ? 'text-beam' : ''}
+                        aria-hidden="true"
+                      />
+                      {label}
+                    </Link>
+                  </li>
+                );
+              })}
             </ul>
           </nav>
         </header>

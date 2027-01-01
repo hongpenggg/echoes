@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
+import { Link } from 'react-router';
 import { getThinker } from '../../content/thinkers/index.js';
 import { lifespan } from '../../domain/thinkers.js';
 import type { ReasoningFlag } from '../../domain/analysis.js';
@@ -10,6 +11,9 @@ import { updateSession } from '../../services/sessions.js';
 import { settingsStore } from '../../services/settings.js';
 import { Button, ErrorNotice, Tabs, Toggle, Working } from '../ui/index.js';
 import { flagLabel } from './Message.js';
+
+// The source collection is long, so it loads only when a passage has been cited.
+const CitedSources = lazy(() => import('../sources/CitedSources.js'));
 
 type TabId = 'context' | 'arguments' | 'tactics' | 'sources';
 
@@ -123,6 +127,7 @@ export function AnalysisPanel({ session }: { session: DebateSession }) {
     </div>
   );
 
+  const cited = [...new Set(session.messages.flatMap((m) => m.sourceIds ?? []))];
   const references = [...new Set(session.messages.flatMap((m) => m.unverifiedReferences ?? []))];
 
   return (
@@ -149,7 +154,12 @@ export function AnalysisPanel({ session }: { session: DebateSession }) {
                     {thinker.fictionalOrigin && `, fictional. ${thinker.fictionalOrigin}`}
                   </p>
                 </div>
-                <p>{thinker.historicalContext}</p>
+                <p>{thinker.shortDescription}</p>
+                <p>
+                  <Link to={`/library/${thinker.slug}`} className="text-beam hover:underline">
+                    Read the profile
+                  </Link>
+                </p>
                 {session.learningObjective && (
                   <p>
                     <span className="font-medium">Your goal: </span>
@@ -219,23 +229,39 @@ export function AnalysisPanel({ session }: { session: DebateSession }) {
           {
             id: 'sources',
             label: 'Sources',
-            content:
-              references.length > 0 ? (
-                <div className="text-sm">
-                  <h3 className="font-medium">Mentioned by the AI, not checked</h3>
-                  <p className="mt-1 text-mist">
-                    These may be misremembered or may not exist. Look them up before you rely on
-                    them.
-                  </p>
-                  <ul className="mt-3 list-disc space-y-1 pl-5 marker:text-edge">
-                    {references.map((r) => (
-                      <li key={r}>{r}</li>
-                    ))}
-                  </ul>
-                </div>
-              ) : (
-                <p className="text-sm text-mist">No sources have come up in this debate yet.</p>
-              ),
+            content: (
+              <div className="space-y-6 text-sm">
+                {cited.length > 0 && (
+                  <div>
+                    <h3 className="text-base font-medium">Passages the AI drew on</h3>
+                    <p className="mt-1 mb-4 text-mist">
+                      These come from our checked collection. The replies that use them are still AI
+                      simulation.
+                    </p>
+                    <Suspense fallback={<Working>Loading the passages</Working>}>
+                      <CitedSources ids={cited} />
+                    </Suspense>
+                  </div>
+                )}
+                {references.length > 0 && (
+                  <div>
+                    <h3 className="font-medium">Mentioned by the AI, not checked</h3>
+                    <p className="mt-1 text-mist">
+                      These may be misremembered or may not exist. Look them up before you rely on
+                      them.
+                    </p>
+                    <ul className="mt-3 list-disc space-y-1 pl-5 marker:text-edge">
+                      {references.map((r) => (
+                        <li key={r}>{r}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+                {cited.length === 0 && references.length === 0 && (
+                  <p className="text-mist">No sources have come up in this debate yet.</p>
+                )}
+              </div>
+            ),
           },
         ]}
       />

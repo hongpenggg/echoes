@@ -4,6 +4,8 @@
  */
 import './journal.js';
 import './learning.js';
+import './roundtables.js';
+import './scenarios.js';
 import './sessions.js';
 import './settings.js';
 

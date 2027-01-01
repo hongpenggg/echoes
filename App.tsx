@@ -11,6 +11,8 @@ const ReportPage = lazy(() => import('./pages/ReportPage.js'));
 const ArgumentMapPage = lazy(() => import('./pages/ArgumentMapPage.js'));
 const ReplayPage = lazy(() => import('./pages/ReplayPage.js'));
 const LibraryPage = lazy(() => import('./pages/LibraryPage.js'));
+const ConnectionsPage = lazy(() => import('./pages/ConnectionsPage.js'));
+const ComparePage = lazy(() => import('./pages/ComparePage.js'));
 const ThinkerPage = lazy(() => import('./pages/ThinkerPage.js'));
 const AcademyPage = lazy(() => import('./pages/AcademyPage.js'));
 const LessonPage = lazy(() => import('./pages/LessonPage.js'));
@@ -20,6 +22,10 @@ const JourneyPage = lazy(() => import('./pages/JourneyPage.js'));
 const SkillsPage = lazy(() => import('./pages/SkillsPage.js'));
 const JournalPage = lazy(() => import('./pages/JournalPage.js'));
 const BeliefsPage = lazy(() => import('./pages/BeliefsPage.js'));
+const RoundtableSetupPage = lazy(() => import('./pages/RoundtableSetupPage.js'));
+const RoundtablePage = lazy(() => import('./pages/RoundtablePage.js'));
+const SimulationsPage = lazy(() => import('./pages/SimulationsPage.js'));
+const SimulationPage = lazy(() => import('./pages/SimulationPage.js'));
 
 /** New pages start at the top, or at the element named in the address. */
 function ScrollToTarget() {
@@ -74,7 +80,9 @@ export default function App() {
             <Route path="/debate/:sessionId/map" element={<ArgumentMapPage />} />
             <Route path="/debate/:sessionId/replay" element={<ReplayPage />} />
             <Route path="/library" element={<LibraryPage />} />
+            <Route path="/library/connections" element={<ConnectionsPage />} />
             <Route path="/library/:slug" element={<ThinkerPage />} />
+            <Route path="/compare" element={<ComparePage />} />
             <Route path="/academy" element={<AcademyPage />} />
             <Route path="/academy/lessons/:lessonId" element={<LessonPage />} />
             <Route path="/academy/fallacies/:fallacyId?" element={<FallaciesPage />} />
@@ -85,6 +93,10 @@ export default function App() {
             <Route path="/journey/journal/:entryId" element={<JournalPage />} />
             <Route path="/journey/beliefs" element={<BeliefsPage />} />
             <Route path="/journey/beliefs/:beliefId" element={<BeliefsPage />} />
+            <Route path="/roundtable" element={<RoundtableSetupPage />} />
+            <Route path="/roundtable/:id" element={<RoundtablePage />} />
+            <Route path="/simulations" element={<SimulationsPage />} />
+            <Route path="/simulations/:runId" element={<SimulationPage />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>

@@ -31,6 +31,29 @@ something the model decides.
 Every quoted excerpt in an evaluation or argument map must be found in the transcript, in whole words.
 Findings that fail are dropped. A criterion without evidence has no score, not a zero.
 
+## Roundtable
+
+`nextSpeaker` in `domain/roundtable.ts` picks who talks: whoever the user addressed, then anyone who
+has not spoken, then a score that favours fewer turns, being answered and being challenged. The model writes one turn for one speaker. It cannot choose
+the speaker or settle the status of its own claims.
+
+## Skills and suggestions
+
+`domain/` rules turn past evaluations into a history per skill. A lesson is suggested only when the same
+issue appears in several debates, and the debates behind it are shown. No model is involved.
+
+## Content and sources
+
+- Each source record in `content/sources/` names its edition, link and rights. A `quote` passage must
+  match that edition word for word; `npm run verify:sources` proves it. Works in copyright are summarised.
+- Each figure has a file in `content/thinkers/profiles/`, used by the Library, Compare and the persona
+  prompt alike. Adding one means adding it to `index.ts` there.
+- Connections state their basis: documented, shared tradition or interpretive comparison. Likeness is never
+  presented as influence.
+- Simulations in `content/scenarios/` follow fixed rules in `domain/scenario.ts`, with no AI. Raise a
+  scenario's `version` when its decisions change, so that saved runs are not misread.
+- `contentStatus: 'draft'` shows a notice that no historian has reviewed the text. Change it only after one has.
+
 ## Storage
 
 `services/persistence/store.ts` wraps local storage: versioned, validated, with migrations. Unreadable

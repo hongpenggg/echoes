@@ -30,7 +30,6 @@ export const thinkerSummarySchema = z.object({
   fictionalOrigin: z.string().optional(),
   topics: z.array(z.string()).min(1),
   shortDescription: z.string().min(1),
-  historicalContext: z.string().min(1),
 });
 export type ThinkerSummary = z.infer<typeof thinkerSummarySchema>;
 

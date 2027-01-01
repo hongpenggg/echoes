@@ -25,8 +25,8 @@ const passages: Passage[] = [];
 for (const file of readdirSync('content/sources')) {
   if (file === 'index.ts' || !file.endsWith('.ts') || !file.includes(filter)) continue;
   const mod = await loader.ssrLoadModule(`/content/sources/${file}`);
-  sources.push(...(mod.SOURCES as unknown[]).map((s) => sourceRecordSchema.parse(s)));
-  passages.push(...(mod.PASSAGES as unknown[]).map((p) => passageSchema.parse(p)));
+  sources.push(...((mod.SOURCES ?? []) as unknown[]).map((s) => sourceRecordSchema.parse(s)));
+  passages.push(...((mod.PASSAGES ?? []) as unknown[]).map((p) => passageSchema.parse(p)));
 }
 await loader.close();
 

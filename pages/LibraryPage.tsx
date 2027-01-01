@@ -1,34 +1,18 @@
-import { useDeferredValue, useMemo, useState } from 'react';
-import { Link, useLocation, useNavigationType, useSearchParams } from 'react-router';
+import { useDeferredValue, useMemo } from 'react';
+import { Link, useSearchParams } from 'react-router';
+import { LIBRARY } from '../components/library/entries.js';
 import {
-  allTopics,
+  FACETS,
   filterThinkers,
+  NO_FILTERS,
   splitForTimeline,
   type LibraryFilters,
 } from '../components/library/filter.js';
+import { Filters } from '../components/library/Filters.js';
 import { LifeBar, TimelineAxis } from '../components/library/Timeline.js';
-import {
-  Button,
-  EchoMark,
-  EmptyState,
-  Page,
-  SelectField,
-  TextField,
-  Toggle,
-} from '../components/ui/index.js';
-import { THINKERS } from '../content/thinkers/index.js';
+import { useUrlText } from '../components/library/useUrlText.js';
+import { Button, ButtonLink, EchoMark, EmptyState, Page } from '../components/ui/index.js';
 import { lifespan, type ThinkerSummary } from '../domain/thinkers.js';
-
-const TOPIC_OPTIONS = [
-  { value: '', label: 'Any topic' },
-  ...allTopics(THINKERS).map((t) => ({ value: t, label: t })),
-];
-
-const CATEGORIES = [
-  { value: '', label: 'Everyone' },
-  { value: 'historical_person', label: 'Historical' },
-  { value: 'fictional_character', label: 'Fictional' },
-] as const;
 
 const COLUMNS = 'md:grid md:grid-cols-[19rem_1fr] md:gap-6';
 
@@ -51,88 +35,88 @@ function Identity({ thinker, detail }: { thinker: ThinkerSummary; detail?: strin
 
 export default function LibraryPage() {
   const [params, setParams] = useSearchParams();
-  const category = CATEGORIES.find((c) => c.value === params.get('category'))?.value ?? '';
-  const topic = params.get('topic') ?? '';
-
-  // The router applies URL changes in a transition, which drops letters from a field bound
-  // straight to it. So the field has its own state, and the URL mirrors it.
-  const { key } = useLocation();
-  const navigation = useNavigationType();
-  const [query, setQuery] = useState(() => params.get('q') ?? '');
-  const [seenKey, setSeenKey] = useState(key);
-  if (key !== seenKey) {
-    setSeenKey(key);
-    // Our own writes replace. Anything else (a link, Back) brings its own query.
-    if (navigation !== 'REPLACE') setQuery(params.get('q') ?? '');
-  }
-
-  const write = (next: Partial<LibraryFilters>) => {
-    const filters = { query, category, topic, ...next };
-    setQuery(filters.query);
-    const entries = { q: filters.query, category: filters.category, topic: filters.topic };
-    setParams(Object.fromEntries(Object.entries(entries).filter(([, v]) => v)), { replace: true });
+  const [query, setQuery] = useUrlText('q');
+  const category = params.get('category');
+  const filters: LibraryFilters = {
+    ...NO_FILTERS,
+    ...Object.fromEntries(FACETS.map((f) => [f, params.get(f) ?? ''])),
+    category:
+      category === 'historical_person' || category === 'fictional_character' ? category : '',
+    query,
   };
-  const clear = () => write({ query: '', category: '', topic: '' });
 
-  const deferredQuery = useDeferredValue(query);
+  const write = (patch: Partial<LibraryFilters>) => {
+    const { query: q, ...rest } = { ...filters, ...patch };
+    setQuery(q);
+    const entries = Object.entries({ q, ...rest }).filter(([, v]) => v);
+    setParams(Object.fromEntries(entries), { replace: true });
+  };
+
+  const deferred = useDeferredValue(query);
+  const { category: kind, topic, discipline, tradition, era, region } = filters;
   const { dated, undated, total } = useMemo(() => {
-    const filters: LibraryFilters = { query: deferredQuery, category, topic };
-    const found = filterThinkers(THINKERS, filters);
+    const found = filterThinkers(LIBRARY, {
+      query: deferred,
+      category: kind,
+      topic,
+      discipline,
+      tradition,
+      era,
+      region,
+    });
     return { ...splitForTimeline(found), total: found.length };
-  }, [deferredQuery, category, topic]);
-  const filtered = Boolean(query || category || topic);
+  }, [deferred, kind, topic, discipline, tradition, era, region]);
+  const filtered = Object.values(filters).some(Boolean);
+  const unprofiled = LIBRARY.filter((t) => !t.profiled).length;
 
   return (
     <Page
       title="Library"
-      lead={`${THINKERS.length} minds you can debate, set out along one line of time.`}
+      lead={`${LIBRARY.length} minds you can debate, set out along one line of time.`}
+      actions={
+        <>
+          <ButtonLink to="/library/connections" variant="secondary">
+            See how they connect
+          </ButtonLink>
+          <ButtonLink to="/compare" variant="secondary">
+            Compare two figures
+          </ButtonLink>
+        </>
+      }
     >
-      <div role="search" className="grid items-end gap-4 sm:grid-cols-[1fr_16rem]">
-        <TextField
-          label="Search by name, title, topic, era or region"
-          type="search"
-          value={query}
-          onChange={(e) => write({ query: e.target.value })}
-        />
-        <SelectField
-          label="Topic"
-          value={topic}
-          onChange={(v) => write({ topic: v })}
-          options={TOPIC_OPTIONS}
-        />
-      </div>
-      <div className="mt-4 flex flex-wrap items-center gap-2">
-        <div role="group" aria-label="Kind of figure" className="flex flex-wrap gap-2">
-          {CATEGORIES.map((c) => (
-            <Toggle
-              key={c.value}
-              pressed={category === c.value}
-              onChange={() => write({ category: c.value })}
-            >
-              {c.label}
-            </Toggle>
-          ))}
-        </div>
-        <p aria-live="polite" className="ml-auto text-sm text-mist">
-          {total} {total === 1 ? 'figure' : 'figures'}
+      <Filters filters={filters} onChange={write} />
+      <div className="mt-4 flex min-h-11 flex-wrap items-center gap-x-4">
+        <p aria-live="polite" className="text-sm text-mist">
+          {total} of {LIBRARY.length} figures
         </p>
+        {filtered && (
+          <Button variant="quiet" size="sm" onClick={() => write(NO_FILTERS)}>
+            Clear all
+          </Button>
+        )}
       </div>
+      {(discipline || tradition) && unprofiled > 0 && (
+        <p className="measure text-sm text-mist">
+          {unprofiled} figures have no full profile yet, so discipline and tradition filters cannot
+          find them.
+        </p>
+      )}
 
       {total === 0 && (
         <EmptyState
           title="Nobody matches that."
           action={
-            <Button variant="secondary" onClick={clear}>
+            <Button variant="secondary" onClick={() => write(NO_FILTERS)}>
               Clear filters
             </Button>
           }
         >
-          Try a shorter search or a broader topic.
+          Try a shorter search or fewer filters.
         </EmptyState>
       )}
 
       {dated.length > 0 && (
-        <section aria-labelledby="timeline-heading" className="mt-8">
+        <section aria-labelledby="timeline-heading" className="mt-4">
           <h2 id="timeline-heading" className="sr-only">
             Historical people, by year of birth
           </h2>
@@ -171,11 +155,6 @@ export default function LibraryPage() {
             ))}
           </ul>
         </section>
-      )}
-      {filtered && total > 0 && (
-        <Button variant="quiet" className="mt-6" onClick={clear}>
-          Clear filters
-        </Button>
       )}
     </Page>
   );

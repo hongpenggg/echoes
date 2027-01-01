@@ -39,8 +39,9 @@ export const DEBATE_TOPICS: readonly DebateTopic[] = [
     title: 'Stoicism in the modern age',
     question: 'Can ancient self-control answer modern anxiety?',
     proposition: 'Most distress comes from our judgements about events, not from the events.',
-    thinkerId: 'socrates',
-    whyThisThinker: 'He lived before the Stoics, who later took him as a model.',
+    thinkerId: 'freud',
+    whyThisThinker:
+      'He traced much distress to inner conflict that judgement alone does not settle.',
   },
   {
     id: 'gene-editing',

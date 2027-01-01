@@ -56,4 +56,9 @@ describe('journal privacy', () => {
   it('never reaches the journal store from code that sends or serves requests', () => {
     expect(reached.get('services/journal.ts')?.join(' imports ')).toBeUndefined();
   });
+
+  it('never reaches the simulation runs or private replay notes either', () => {
+    expect(reached.get('services/scenarios.ts')?.join(' imports ')).toBeUndefined();
+    expect(reached.get('services/annotations.ts')?.join(' imports ')).toBeUndefined();
+  });
 });
