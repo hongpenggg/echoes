@@ -13,7 +13,13 @@ const ReplayPage = lazy(() => import('./pages/ReplayPage.js'));
 const LibraryPage = lazy(() => import('./pages/LibraryPage.js'));
 const ThinkerPage = lazy(() => import('./pages/ThinkerPage.js'));
 const AcademyPage = lazy(() => import('./pages/AcademyPage.js'));
+const LessonPage = lazy(() => import('./pages/LessonPage.js'));
+const FallaciesPage = lazy(() => import('./pages/FallaciesPage.js'));
+const DailyPage = lazy(() => import('./pages/DailyPage.js'));
 const JourneyPage = lazy(() => import('./pages/JourneyPage.js'));
+const SkillsPage = lazy(() => import('./pages/SkillsPage.js'));
+const JournalPage = lazy(() => import('./pages/JournalPage.js'));
+const BeliefsPage = lazy(() => import('./pages/BeliefsPage.js'));
 
 /** New pages start at the top, or at the element named in the address. */
 function ScrollToTarget() {
@@ -70,7 +76,15 @@ export default function App() {
             <Route path="/library" element={<LibraryPage />} />
             <Route path="/library/:slug" element={<ThinkerPage />} />
             <Route path="/academy" element={<AcademyPage />} />
+            <Route path="/academy/lessons/:lessonId" element={<LessonPage />} />
+            <Route path="/academy/fallacies/:fallacyId?" element={<FallaciesPage />} />
+            <Route path="/academy/daily" element={<DailyPage />} />
             <Route path="/journey" element={<JourneyPage />} />
+            <Route path="/journey/skills" element={<SkillsPage />} />
+            <Route path="/journey/journal" element={<JournalPage />} />
+            <Route path="/journey/journal/:entryId" element={<JournalPage />} />
+            <Route path="/journey/beliefs" element={<BeliefsPage />} />
+            <Route path="/journey/beliefs/:beliefId" element={<BeliefsPage />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>

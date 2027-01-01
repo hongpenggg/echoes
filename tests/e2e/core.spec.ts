@@ -1,7 +1,19 @@
 import { expect, test } from '@playwright/test';
 import { expectAccessible, expectNoOverflow, say, startDebate } from './helpers.js';
 
-const ROUTES = ['/', '/arena', '/library', '/library/socrates', '/academy', '/journey'];
+const ROUTES = [
+  '/',
+  '/arena',
+  '/library',
+  '/library/socrates',
+  '/academy',
+  '/academy/fallacies',
+  '/academy/daily',
+  '/journey',
+  '/journey/skills',
+  '/journey/journal',
+  '/journey/beliefs',
+];
 const WIDTHS = [320, 375, 768, 1024, 1440];
 
 test('a debate survives a reload, gets feedback and stays in history', async ({ page }) => {

@@ -321,9 +321,9 @@ export const THINKERS: readonly ThinkerSummary[] = [
     region: 'China',
     topics: ['Strategy', 'Warfare', 'Leadership'],
     shortDescription:
-      'Chinese general, military strategist, writer and philosopher. Author of The Art of War.',
+      'Strategist named as the author of The Art of War. Whether he lived, and who wrote the book, are disputed.',
     historicalContext:
-      'Sun Tzu lived during China\'s Eastern Zhou period, a time of constant feudal warfare known as the Spring and Autumn period. His work, "The Art of War", emphasized strategy, deception, and flexibility over brute force.',
+      'Tradition makes Sun Tzu a general of the late Spring and Autumn period, when Chinese states were often at war. The dates given here are traditional too. The Art of War prefers planning, deception and flexibility to brute force.',
   },
   {
     id: 'oscar_wilde',
@@ -545,9 +545,9 @@ export const THINKERS: readonly ThinkerSummary[] = [
     region: 'Persia and Anatolia',
     topics: ['Poetry', 'Spirituality', 'Love'],
     shortDescription:
-      'Persian poet, Islamic scholar, and Sufi mystic. One of the greatest spiritual and poetic voices in history.',
+      'Persian poet, Islamic scholar, and Sufi mystic. His poems on divine love are still read around the world.',
     historicalContext:
-      "Living in 13th century Persia during the Mongol invasions, Rumi experienced loss, displacement, and profound spiritual transformation through his friendship with the wandering dervish Shams of Tabriz. His poetry, written in ecstatic verses, explores divine love, the soul's journey, and the unity of existence. He founded the Mevlevi Order of whirling dervishes.",
+      "Rumi left the region of Balkh as a child and spent most of his life in Konya, in Anatolia, in the century of the Mongol invasions. He experienced loss, displacement, and profound spiritual transformation through his friendship with the wandering dervish Shams of Tabriz. His poetry, written in ecstatic verses, explores divine love, the soul's journey, and the unity of existence. After his death his son and followers formed the Mevlevi Order, known for its whirling dervishes.",
   },
   {
     id: 'ibn_sina',

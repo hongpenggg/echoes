@@ -1,94 +1,81 @@
-import type { ReactNode } from 'react';
-import { useSearchParams } from 'react-router';
-import { ButtonLink, Page, Section, Tabs } from '../components/ui/index.js';
-import { FALLACIES, TACTICS, TIPS } from '../content/toolkit.js';
+import { Reference } from '../components/academy/Reference.js';
+import { challengeOn, STATUS_WORDS } from '../components/academy/daily.js';
+import { LEVELS, nextStep } from '../components/academy/progress.js';
+import { TrackList } from '../components/academy/TrackList.js';
+import { ButtonLink, Page, Section } from '../components/ui/index.js';
+import { TRACKS, trackOf } from '../content/curriculum/index.js';
+import { CHALLENGE_TYPES } from '../domain/curriculum.js';
+import { localDate } from '../domain/learning.js';
+import { useStore } from '../services/persistence/store.js';
+import { learningStore } from '../services/learning.js';
 
-function Entry({ name, note, children }: { name: string; note?: string; children: ReactNode }) {
-  return (
-    <li className="grid gap-x-10 gap-y-2 border-b border-line py-6 md:grid-cols-[14rem_1fr]">
-      <div>
-        <h2 className="text-lg font-medium">{name}</h2>
-        {note && <p className="text-sm text-mist">{note}</p>}
-      </div>
-      <div className="measure space-y-2">{children}</div>
-    </li>
-  );
-}
-
-function Labelled({ label, children }: { label: string; children: ReactNode }) {
-  return (
-    <p className="text-sm text-mist">
-      <span className="font-medium text-chalk">{label}:</span> {children}
-    </p>
-  );
-}
-
-const TABS = [
-  {
-    id: 'tactics',
-    label: 'Tactics',
-    content: (
-      <ul>
-        {TACTICS.map((t) => (
-          <Entry key={t.name} name={t.name} note={t.level}>
-            <p>{t.description}</p>
-            <Labelled label="Example">{t.example}</Labelled>
-          </Entry>
-        ))}
-      </ul>
-    ),
-  },
-  {
-    id: 'fallacies',
-    label: 'Fallacies',
-    content: (
-      <ul>
-        {FALLACIES.map((f) => (
-          <Entry key={f.name} name={f.name}>
-            <p>{f.description}</p>
-            <Labelled label="Example">{f.example}</Labelled>
-            <Labelled label="You could reply">{f.response}</Labelled>
-          </Entry>
-        ))}
-      </ul>
-    ),
-  },
-  {
-    id: 'tips',
-    label: 'Habits',
-    content: (
-      <ul>
-        {TIPS.map((t) => (
-          <Entry key={t.title} name={t.title}>
-            <p>{t.advice}</p>
-          </Entry>
-        ))}
-      </ul>
-    ),
-  },
-] as const;
-
-type TabId = (typeof TABS)[number]['id'];
+const HEADINGS = { start: 'Start here', continue: 'Continue', done: 'Every lesson done' };
 
 export default function AcademyPage() {
-  const [params, setParams] = useSearchParams();
-  const active: TabId = TABS.find((t) => t.id === params.get('tab'))?.id ?? 'tactics';
+  const { completedLessons, attempts, daily } = useStore(learningStore);
+  const { kind, lesson } = nextStep(TRACKS, { completedLessons, attempts });
+  const today = localDate();
+  const challenge = challengeOn(today, daily);
+  const status = daily.find((d) => d.date === today)?.status;
 
   return (
-    <Page title="Academy" lead="Tools for reasoning well, and common ways reasoning goes wrong.">
-      <Tabs<TabId>
-        label="Academy sections"
-        items={TABS}
-        active={active}
-        onChange={(tab) => setParams({ tab }, { replace: true })}
-      />
-      <Section title="Try one out">
-        <p className="measure mb-4 text-mist">
-          Pick a tool above and use it in a debate. Your opponent is an AI simulation and will push
-          back.
-        </p>
-        <ButtonLink to="/arena">Set up a debate</ButtonLink>
+    <Page
+      title="Academy"
+      lead="Short lessons on how arguments work and how they go wrong. Take them in any order."
+    >
+      <div className="grid gap-x-12 gap-y-10 lg:grid-cols-2">
+        <Section title={HEADINGS[kind]} className="mt-0! border-t border-beam pt-5">
+          {lesson ? (
+            <>
+              <p className="text-lg font-medium">{lesson.title}</p>
+              <p className="measure mt-1 text-mist">{lesson.description}</p>
+              <p className="mt-2 text-sm text-mist">
+                {trackOf(lesson.id)!.title}. {LEVELS[lesson.difficulty]}, about {lesson.minutes}{' '}
+                minutes.
+              </p>
+              <ButtonLink to={`/academy/lessons/${lesson.id}`} className="mt-4">
+                {kind === 'start' ? 'Start the first lesson' : 'Continue the lesson'}
+              </ButtonLink>
+            </>
+          ) : (
+            <>
+              <p className="measure text-mist">
+                You have finished all of them. Put one to work in a debate.
+              </p>
+              <ButtonLink to="/arena" className="mt-4">
+                Set up a debate
+              </ButtonLink>
+            </>
+          )}
+        </Section>
+
+        <Section title="Today's challenge" className="mt-0! border-t border-line pt-5">
+          <p className="text-lg font-medium">{challenge.title}</p>
+          <p className="measure mt-1 text-mist">{CHALLENGE_TYPES[challenge.type]}</p>
+          <p className="mt-2 text-sm text-mist">
+            {status ? `${STATUS_WORDS[status]} today.` : 'One short problem. Skip it if you like.'}
+          </p>
+          <ButtonLink to="/academy/daily" variant="secondary" className="mt-4">
+            {status ? 'Look at it again' : "Open today's challenge"}
+          </ButtonLink>
+        </Section>
+      </div>
+
+      <Section title="Lessons">
+        <TrackList tracks={TRACKS} completed={completedLessons} />
       </Section>
+
+      <Section title="Logical fallacies">
+        <p className="measure text-mist">
+          Learn the common ways an argument goes wrong, and practise judging whether a label really
+          fits.
+        </p>
+        <ButtonLink to="/academy/fallacies" variant="secondary" className="mt-4">
+          Open the fallacy playground
+        </ButtonLink>
+      </Section>
+
+      <Reference />
     </Page>
   );
 }

@@ -56,6 +56,12 @@ export function Actions({ session }: { session: DebateSession }) {
         <Button variant="secondary" onClick={again}>
           Debate this again
         </Button>
+        <ButtonLink
+          to={`/journey/journal/new?type=reflection&session=${session.id}`}
+          variant="secondary"
+        >
+          Write a reflection
+        </ButtonLink>
         {session.messages.length > 0 && (
           <>
             <ButtonLink to={`/debate/${session.id}/replay`} variant="secondary">

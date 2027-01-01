@@ -42,10 +42,12 @@ export function initialForm(
   const topic = DEBATE_TOPICS.find((t) => t.id === params.get('topic'));
   const thinker = params.get('thinker') ?? '';
   const format = params.get('format') ?? '';
+  // A topic in the reader's own words, e.g. linked from a daily challenge.
+  const custom = (params.get('custom') ?? '').slice(0, LIMITS.topicChars);
   return {
-    mode: 'curated',
+    mode: custom && !topic ? 'custom' : 'curated',
     topicId: topic?.id ?? '',
-    customTopic: '',
+    customTopic: topic ? '' : custom,
     proposition: null,
     thinkerId: isThinker(thinker) ? thinker : '',
     format: Object.hasOwn(FORMATS, format) ? (format as DebateFormatId) : 'free',

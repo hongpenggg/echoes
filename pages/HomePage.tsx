@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { ArrowUp, RefreshCw } from 'lucide-react';
 import { Link, useNavigate } from 'react-router';
+import { DailyPrompt } from '../components/home/DailyPrompt.js';
 import { SessionList } from '../components/SessionList.js';
 import {
   Button,
@@ -117,6 +118,8 @@ export default function HomePage() {
             <SessionList sessions={[unfinished]} />
           </Section>
         )}
+
+        <DailyPrompt />
 
         <Section
           title="Propositions to argue about"

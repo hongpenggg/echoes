@@ -1,17 +1,10 @@
-/** A short reference on argument. The full curriculum replaces it later. */
+/** A short reference on argument, shown beside the curriculum in the Academy. */
 
 export interface Tactic {
   name: string;
   level: 'Beginner' | 'Intermediate' | 'Advanced';
   description: string;
   example: string;
-}
-
-export interface Fallacy {
-  name: string;
-  description: string;
-  example: string;
-  response: string;
 }
 
 export interface Tip {
@@ -83,92 +76,6 @@ export const TACTICS: readonly Tactic[] = [
       'Grant what is right in the objection, then say whether it changes your conclusion and why.',
     example:
       '“You are right that my proposal has costs. I still support it because doing nothing costs more, for these reasons.”',
-  },
-];
-
-export const FALLACIES: readonly Fallacy[] = [
-  {
-    name: 'Ad hominem',
-    description:
-      'Dismissing an argument because of who makes it instead of answering what it says.',
-    example:
-      '“Ignore her argument about rent. She has always been difficult.” Nothing here touches the argument.',
-    response: '“Suppose someone else had said it. What would be wrong with the reasoning?”',
-  },
-  {
-    name: 'Straw man',
-    description: 'Replacing someone’s view with a weaker or more extreme one, then attacking that.',
-    example:
-      '“We should have fewer cars in the centre.” “So you want to stop everyone from driving?”',
-    response: '“That is not what I said. My claim is this.”',
-  },
-  {
-    name: 'False dichotomy',
-    description: 'Offering two options as if they were the only ones when there are others.',
-    example: '“Either we ban phones in school or we give up on attention.”',
-    response: '“Are those the only choices? What about limits during lessons?”',
-  },
-  {
-    name: 'Appeal to authority',
-    description:
-      'Treating a claim as settled because someone prominent said it. Citing relevant expertise is different: it is fair evidence, especially when experts in the field agree, though it can still be checked.',
-    example:
-      '“A famous physicist liked this diet, so it must be healthy.” Physics is not nutrition.',
-    response: '“Is this their field? What do they base it on, and do others there agree?”',
-  },
-  {
-    name: 'Slippery slope',
-    description:
-      'Claiming one step will lead to an extreme result without showing why each step follows. An argument about consequences is sound when the links are supported.',
-    example: '“If the library waives one late fee, soon nobody will return any book.”',
-    response: '“What makes each step follow from the one before?”',
-  },
-  {
-    name: 'Circular reasoning',
-    description: 'Using the conclusion, sometimes in other words, as a reason for itself.',
-    example: '“This source is reliable because it says it only prints reliable things.”',
-    response: '“What reason is there that does not already assume the answer?”',
-  },
-  {
-    name: 'Red herring',
-    description: 'Bringing in something beside the point, which draws attention from the question.',
-    example: 'Asked about hospital waiting times: “What really matters is how schools are run.”',
-    response: '“That is worth discussing. How does it bear on this question?”',
-  },
-  {
-    name: 'Appeal to emotion',
-    description:
-      'Using a feeling in place of a reason. Emotion is not a fault in itself: grief or fear can be relevant. The problem is when it does the work that evidence should.',
-    example:
-      '“Think of the children!” said about a rule, without showing how the rule affects any child.',
-    response: '“That matters. How does this proposal help or harm them?”',
-  },
-  {
-    name: 'Hasty generalisation',
-    description: 'Drawing a broad conclusion from too few or unrepresentative cases.',
-    example: '“Two buses were late this week, so the whole network is failing.”',
-    response: '“Are those cases typical? What do the figures for all of them show?”',
-  },
-  {
-    name: 'Post hoc',
-    description:
-      'Concluding that because one thing came after another, it was caused by it. A correlation can suggest a cause, but chance, reverse causation or a third factor may explain it.',
-    example: '“Crime rose after the new mayor took office, so the mayor caused it.”',
-    response: '“What else changed? By what route would one have caused the other?”',
-  },
-  {
-    name: 'No true Scotsman',
-    description: 'Redefining a group on the spot to rule out a counterexample.',
-    example:
-      '“No real gardener uses weedkiller.” “My neighbour does.” “Then they are not a real gardener.”',
-    response: '“What made someone count before this example came up?”',
-  },
-  {
-    name: 'Tu quoque',
-    description:
-      'Answering a criticism by saying the critic does the same. It may show inconsistency, but not that the criticism is false.',
-    example: '“You tell me to sleep more, and you were up until two.”',
-    response: '“Fair, I should too. Is the point itself right?”',
   },
 ];
 

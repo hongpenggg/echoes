@@ -55,7 +55,7 @@ export function History({ sessions }: { sessions: readonly DebateSession[] }) {
   );
 
   return (
-    <div className="max-w-4xl">
+    <div>
       <div className="flex flex-wrap items-end gap-x-6 gap-y-3">
         <div className="min-w-0 flex-1 basis-64">
           <TextField

@@ -19,22 +19,22 @@ export const CRITERIA = [
   {
     id: 'engagement',
     label: 'Engagement',
-    question: 'Does the user address the actual opposing argument?',
+    question: 'Is the actual opposing argument addressed?',
   },
   {
     id: 'counterargument',
     label: 'Counterargument',
-    question: 'Does the user anticipate or respond to substantive objections?',
+    question: 'Are substantive objections anticipated or answered?',
   },
   {
     id: 'fairness',
     label: 'Intellectual fairness',
-    question: 'Does the user represent opposing views accurately and acknowledge valid points?',
+    question: 'Are opposing views represented accurately, and valid points acknowledged?',
   },
   {
     id: 'calibration',
     label: 'Calibration',
-    question: 'Does the user qualify claims and admit uncertainty where it is due?',
+    question: 'Are claims qualified, and uncertainty admitted, where it is due?',
   },
 ] as const;
 
