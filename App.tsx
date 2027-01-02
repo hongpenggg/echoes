@@ -1,165 +1,106 @@
-import React, { useState, useEffect } from 'react';
-import Sidebar from './components/Sidebar';
-import Home from './components/Home';
-import Library from './components/Library';
-import School from './components/School';
-import QuickDebate from './components/QuickDebate';
-import DebateInterface from './components/DebateInterface';
-import Results from './components/Results';
-import { ViewState, Thinker, DebateSessionData } from './types';
+import { lazy, Suspense, useEffect } from 'react';
+import { Route, Routes, useLocation } from 'react-router';
+import { AppShell } from './components/layout/AppShell.js';
+import { ErrorBoundary } from './components/layout/ErrorBoundary.js';
+import { ButtonLink, EmptyState, Page, Working } from './components/ui/index.js';
+import HomePage from './pages/HomePage.js';
 
-const App: React.FC = () => {
-  const [currentView, setCurrentView] = useState<ViewState>(ViewState.HOME);
-  const [session, setSession] = useState<DebateSessionData | null>(null);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  
-  const handleStartDebate = (thinker: Thinker, topic: string = "General Philosophy") => {
-    setSession({
-      thinker,
-      topic,
-      messages: [],
-      analysis: {
-        summary: {
-            userPoint: '',
-            aiPoint: '',
-            synthesis: 'The debate has just begun.'
-        },
-        fallacies: [],
-        sources: [],
-        score: 50,
-        status: 'ongoing'
-      }
-    });
-    setCurrentView(ViewState.DEBATE_SESSION);
-    setIsMobileMenuOpen(false);
-  };
+const ArenaPage = lazy(() => import('./pages/ArenaPage.js'));
+const DebatePage = lazy(() => import('./pages/DebatePage.js'));
+const ReportPage = lazy(() => import('./pages/ReportPage.js'));
+const ArgumentMapPage = lazy(() => import('./pages/ArgumentMapPage.js'));
+const ReplayPage = lazy(() => import('./pages/ReplayPage.js'));
+const LibraryPage = lazy(() => import('./pages/LibraryPage.js'));
+const ConnectionsPage = lazy(() => import('./pages/ConnectionsPage.js'));
+const ComparePage = lazy(() => import('./pages/ComparePage.js'));
+const ThinkerPage = lazy(() => import('./pages/ThinkerPage.js'));
+const AcademyPage = lazy(() => import('./pages/AcademyPage.js'));
+const LessonPage = lazy(() => import('./pages/LessonPage.js'));
+const FallaciesPage = lazy(() => import('./pages/FallaciesPage.js'));
+const DailyPage = lazy(() => import('./pages/DailyPage.js'));
+const JourneyPage = lazy(() => import('./pages/JourneyPage.js'));
+const SkillsPage = lazy(() => import('./pages/SkillsPage.js'));
+const JournalPage = lazy(() => import('./pages/JournalPage.js'));
+const BeliefsPage = lazy(() => import('./pages/BeliefsPage.js'));
+const RoundtableSetupPage = lazy(() => import('./pages/RoundtableSetupPage.js'));
+const RoundtablePage = lazy(() => import('./pages/RoundtablePage.js'));
+const SimulationsPage = lazy(() => import('./pages/SimulationsPage.js'));
+const SimulationPage = lazy(() => import('./pages/SimulationPage.js'));
 
-  const handleEndDebate = (finalSessionState: DebateSessionData) => {
-    setSession(finalSessionState);
-    setCurrentView(ViewState.RESULTS);
-  };
-
-  const handleExitResults = () => {
-    setSession(null);
-    setCurrentView(ViewState.HOME);
-  };
-
-  const handleViewChange = (view: ViewState) => {
-    setCurrentView(view);
-    setIsMobileMenuOpen(false);
-  };
-
-  // Close mobile menu when clicking outside
+/** New pages start at the top, or at the element named in the address. */
+function ScrollToTarget() {
+  const { pathname, hash } = useLocation();
   useEffect(() => {
-    if (isMobileMenuOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = 'unset';
+    const id = decodeURIComponent(hash.slice(1));
+    if (!id) {
+      window.scrollTo(0, 0);
+      return;
     }
-  }, [isMobileMenuOpen]);
+    // Lazy pages render a little later, so keep looking for a moment.
+    let tries = 40;
+    const timer = setInterval(() => {
+      const target = document.getElementById(id);
+      target?.scrollIntoView();
+      if (target || --tries === 0) clearInterval(timer);
+    }, 50);
+    return () => clearInterval(timer);
+  }, [pathname, hash]);
+  return null;
+}
 
-  const showSidebar = currentView !== ViewState.DEBATE_SESSION && currentView !== ViewState.RESULTS;
-
+function NotFound() {
   return (
-    <div className="flex h-screen bg-background-dark text-white font-sans overflow-hidden">
-      
-      {/* Desktop Sidebar - Hidden on mobile */}
-      {showSidebar && (
-        <div className="hidden lg:block">
-          <Sidebar currentView={currentView} setView={handleViewChange} />
-        </div>
-      )}
-
-      {/* Mobile Header with Hamburger - Shown on mobile when sidebar would be visible */}
-      {showSidebar && (
-        <div className="lg:hidden fixed top-0 left-0 right-0 z-40 h-16 bg-surface-darker/95 backdrop-blur-md border-b border-gray-800 flex items-center justify-between px-4">
-          <div className="flex items-center gap-3">
-            <button
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="p-2 hover:bg-gray-800 rounded-lg transition-colors"
-              aria-label="Toggle menu"
-            >
-              <span className="material-icons text-2xl">
-                {isMobileMenuOpen ? 'close' : 'menu'}
-              </span>
-            </button>
-            <h1 className="text-lg font-bold text-accent-gold">Echoes</h1>
-          </div>
-          <button 
-            onClick={() => handleViewChange(ViewState.QUICK_DEBATE)}
-            className="bg-primary hover:bg-primary-dark text-white px-3 py-1.5 rounded-lg text-sm font-medium flex items-center gap-1 transition-colors"
-          >
-            <span className="material-icons text-sm">bolt</span>
-            <span className="hidden sm:inline">Quick</span>
-          </button>
-        </div>
-      )}
-
-      {/* Mobile Menu Overlay */}
-      {isMobileMenuOpen && showSidebar && (
-        <>
-          <div 
-            className="lg:hidden fixed inset-0 bg-black/60 z-40 backdrop-blur-sm"
-            onClick={() => setIsMobileMenuOpen(false)}
-          />
-          <div className="lg:hidden fixed top-16 left-0 bottom-0 w-64 bg-surface-darker z-50 shadow-2xl transform transition-transform">
-            <Sidebar currentView={currentView} setView={handleViewChange} />
-          </div>
-        </>
-      )}
-
-      <main className="flex-1 relative overflow-hidden">
-        {/* Add padding top on mobile when header is visible */}
-        <div className={`h-full ${showSidebar ? 'pt-16 lg:pt-0' : ''}`}>
-          {currentView === ViewState.HOME && (
-            <Home onStartDebate={(t) => handleStartDebate(t, t.topics[0])} />
-          )}
-
-          {currentView === ViewState.LIBRARY && (
-            <Library onSelectThinker={(t) => handleStartDebate(t, t.topics[0])} />
-          )}
-
-          {currentView === ViewState.SCHOOL && (
-            <School />
-          )}
-          
-          {currentView === ViewState.QUICK_DEBATE && (
-              <>
-                  <div className="absolute inset-0 z-0 blur-sm pointer-events-none">
-                      <Home onStartDebate={() => {}} /> 
-                  </div>
-                  <QuickDebate 
-                      onStart={(topic, thinker) => handleStartDebate(thinker, topic)}
-                      onCancel={() => setCurrentView(ViewState.HOME)}
-                  />
-              </>
-          )}
-
-          {currentView === ViewState.DEBATE_SESSION && session && (
-            <DebateInterface 
-              session={session} 
-              onUpdateSession={setSession} 
-              onEndDebate={handleEndDebate}
-            />
-          )}
-
-          {currentView === ViewState.RESULTS && session && (
-              <Results session={session} onExit={handleExitResults} />
-          )}
-        </div>
-      </main>
-      
-      {/* Quick Action Float Button (visible only on Home/Library, hidden on mobile) */}
-      {(currentView === ViewState.HOME || currentView === ViewState.LIBRARY) && (
-          <button 
-            onClick={() => setCurrentView(ViewState.QUICK_DEBATE)}
-            className="hidden lg:flex absolute bottom-8 right-8 bg-primary hover:bg-primary-dark text-white p-4 rounded-full shadow-lg shadow-primary/40 transition-all hover:scale-110 z-50 items-center justify-center"
-          >
-             <span className="material-icons text-2xl">bolt</span>
-          </button>
-      )}
-    </div>
+    <Page title="Page not found">
+      <EmptyState
+        title="There is nothing at this address."
+        action={<ButtonLink to="/">Go home</ButtonLink>}
+      />
+    </Page>
   );
-};
+}
 
-export default App;
+export default function App() {
+  const { pathname } = useLocation();
+  return (
+    <AppShell>
+      <ScrollToTarget />
+      <ErrorBoundary key={pathname}>
+        <Suspense
+          fallback={
+            <div className="p-10">
+              <Working>Loading</Working>
+            </div>
+          }
+        >
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/arena" element={<ArenaPage />} />
+            <Route path="/debate/:sessionId" element={<DebatePage />} />
+            <Route path="/debate/:sessionId/report" element={<ReportPage />} />
+            <Route path="/debate/:sessionId/map" element={<ArgumentMapPage />} />
+            <Route path="/debate/:sessionId/replay" element={<ReplayPage />} />
+            <Route path="/library" element={<LibraryPage />} />
+            <Route path="/library/connections" element={<ConnectionsPage />} />
+            <Route path="/library/:slug" element={<ThinkerPage />} />
+            <Route path="/compare" element={<ComparePage />} />
+            <Route path="/academy" element={<AcademyPage />} />
+            <Route path="/academy/lessons/:lessonId" element={<LessonPage />} />
+            <Route path="/academy/fallacies/:fallacyId?" element={<FallaciesPage />} />
+            <Route path="/academy/daily" element={<DailyPage />} />
+            <Route path="/journey" element={<JourneyPage />} />
+            <Route path="/journey/skills" element={<SkillsPage />} />
+            <Route path="/journey/journal" element={<JournalPage />} />
+            <Route path="/journey/journal/:entryId" element={<JournalPage />} />
+            <Route path="/journey/beliefs" element={<BeliefsPage />} />
+            <Route path="/journey/beliefs/:beliefId" element={<BeliefsPage />} />
+            <Route path="/roundtable" element={<RoundtableSetupPage />} />
+            <Route path="/roundtable/:id" element={<RoundtablePage />} />
+            <Route path="/simulations" element={<SimulationsPage />} />
+            <Route path="/simulations/:runId" element={<SimulationPage />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </Suspense>
+      </ErrorBoundary>
+    </AppShell>
+  );
+}

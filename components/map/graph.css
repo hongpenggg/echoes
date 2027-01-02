@@ -1,0 +1,22 @@
+/* React Flow restyled with the design tokens. Loaded with the graph chunk only. */
+.argument-graph .react-flow {
+  color-scheme: dark;
+  --xy-background-color: var(--color-well);
+  --xy-edge-stroke: var(--color-edge);
+  --xy-edge-stroke-width: 1.5;
+  --xy-attribution-background-color: transparent;
+}
+.argument-graph .react-flow__attribution a {
+  color: var(--color-mist);
+}
+.argument-graph .react-flow__handle {
+  opacity: 0;
+  pointer-events: none;
+}
+.argument-graph .react-flow__node {
+  cursor: grab;
+}
+.argument-graph .point:focus-visible {
+  outline: 3px solid var(--color-beam);
+  outline-offset: 3px;
+}

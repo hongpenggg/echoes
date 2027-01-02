@@ -1,0 +1,6 @@
+dist
+package-lock.json
+LICENSE
+.server-check
+test-results
+playwright-report
