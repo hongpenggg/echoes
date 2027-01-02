@@ -11,7 +11,8 @@ export const clockTime = (t: number) => time.format(t);
 /** A date input's YYYY-MM-DD as local midnight, so it is due on that day where you are. */
 export function fromDateInput(value: string): number | undefined {
   const [y, m, d] = value.split('-').map(Number);
-  return y && m && d ? new Date(y, m - 1, d).getTime() : undefined;
+  // While a year is being typed the browser reports 0002, then 0020. Date reads those as 1902.
+  return y && y >= 1000 && m && d ? new Date(y, m - 1, d).getTime() : undefined;
 }
 
 export function toDateInput(t: number): string {

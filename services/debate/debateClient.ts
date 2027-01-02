@@ -96,6 +96,7 @@ export function buildTranscriptRequest(
       id: m.id,
       speaker: m.role,
       content: clip(m.text, LIMITS.replyChars),
+      ...(m.sidesSwapped ? { sidesSwapped: true } : {}),
     })),
     truncated: start > 0,
   };

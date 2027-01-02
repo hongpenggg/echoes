@@ -54,14 +54,19 @@ export function excerptOccursIn(excerpt: string, text: string): boolean {
 
 /** Short aliases (m1, m2, ...) keep long ids out of prompts and are easier to copy correctly. */
 export class TranscriptIndex {
-  readonly lines: Array<{ id: string; speaker: string; text: string }>;
+  readonly lines: Array<{ id: string; speaker: string; side?: string; text: string }>;
   private readonly byAlias = new Map<string, TranscriptMessage>();
 
   constructor(readonly messages: readonly TranscriptMessage[]) {
     this.lines = messages.map((m, i) => {
       const alias = `m${i + 1}`;
       this.byAlias.set(alias, m);
-      return { id: alias, speaker: m.speaker, text: m.content };
+      return {
+        id: alias,
+        speaker: m.speaker,
+        ...(m.sidesSwapped ? { side: 'opposite of userPosition' } : {}),
+        text: m.content,
+      };
     });
   }
 

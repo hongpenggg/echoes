@@ -29,6 +29,8 @@ export const debateMessageSchema = z.object({
   text: z.string().min(1),
   timestamp: z.number(),
   intent: turnIntentSchema.optional(),
+  /** The user wrote this after swapping sides, arguing against their declared position. */
+  sidesSwapped: z.boolean().optional(),
   stageId: z.string().optional(),
   claims: z.array(turnClaimSchema).optional(),
   /** Passages that were supplied to the model and that it cited. */

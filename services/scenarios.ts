@@ -2,7 +2,7 @@ import { z } from 'zod';
 import { scenarioRunSchema, type Scenario, type ScenarioRun } from '../domain/scenario.js';
 import { createStore, salvageList } from './persistence/store.js';
 
-const MAX_RUNS = 40;
+export const MAX_RUNS = 40;
 
 export const scenarioStore = createStore<ScenarioRun[]>({
   key: 'scenarios',
@@ -23,7 +23,12 @@ export function startRun(scenario: Pick<Scenario, 'id' | 'version'>): ScenarioRu
     choices: [],
     reflection: '',
   };
-  scenarioStore.update((all) => [run, ...all].slice(0, MAX_RUNS));
+  scenarioStore.update((all) => {
+    const next = [run, ...all];
+    if (next.length <= MAX_RUNS) return next;
+    const oldest = next.filter((r) => r.completedAt).sort((a, b) => a.updatedAt - b.updatedAt)[0];
+    return oldest ? next.filter((r) => r !== oldest) : next;
+  });
   return run;
 }
 

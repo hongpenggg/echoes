@@ -1,11 +1,15 @@
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { Link } from 'react-router';
 import { getThinker } from '../../content/thinkers/index.js';
 import { lifespan } from '../../domain/thinkers.js';
 import type { ReasoningFlag } from '../../domain/analysis.js';
 import type { DebateSession } from '../../domain/session.js';
-import { useAction } from '../../hooks/useAction.js';
-import { analyzeSession, canEvaluate } from '../../services/debate/orchestrator.js';
+import {
+  notesDue,
+  refreshLiveNotes,
+  updateNotes,
+  useNotesStatus,
+} from '../../services/debate/orchestrator.js';
 import { useStore } from '../../services/persistence/store.js';
 import { updateSession } from '../../services/sessions.js';
 import { settingsStore } from '../../services/settings.js';
@@ -81,44 +85,25 @@ export function AnalysisPanel({ session }: { session: DebateSession }) {
   const { liveFeedback } = useStore(settingsStore);
   const thinker = getThinker(session.thinkerId);
   const { analysis } = session;
-  const { run, busy, error } = useAction((signal) => analyzeSession(session.id, signal));
+  const status = useNotesStatus(session.id);
+  const busy = status?.state === 'waiting';
+  const error = status?.state === 'failed' ? status.error : undefined;
+  const run = () => void updateNotes(session.id);
 
-  const last = session.messages.at(-1);
-  const ready = canEvaluate(session) && last !== undefined && last.role !== 'user';
-  const stale = analysis !== undefined && analysis.throughMessageId !== last?.id;
-  const lastId = last?.id;
-
-  useEffect(() => {
-    if (
-      liveFeedback &&
-      ready &&
-      session.status === 'active' &&
-      analysis?.throughMessageId !== lastId
-    ) {
-      void run();
-    }
-    // Once per new reply. Not on `analysis`, or a failed request would loop.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [liveFeedback, lastId]);
+  const due = notesDue(session);
+  const stale = analysis !== undefined && analysis.throughMessageId !== session.messages.at(-1)?.id;
 
   const controls = (
     <div className="mb-5 space-y-3">
       {busy ? (
         <Working>Reading the latest exchange</Working>
       ) : (
-        <Button
-          variant="secondary"
-          size="sm"
-          disabled={!ready || (analysis !== undefined && !stale)}
-          onClick={() => void run()}
-        >
+        <Button variant="secondary" size="sm" disabled={!due} onClick={run}>
           {analysis ? 'Update notes' : 'Analyse the exchange so far'}
         </Button>
       )}
-      {error && (
-        <ErrorNotice error={error} onRetry={error.retryable ? () => void run() : undefined} />
-      )}
-      {!ready && !analysis && (
+      {error && <ErrorNotice error={error} onRetry={error.retryable ? run : undefined} />}
+      {!due && !analysis && (
         <p className="text-sm text-mist">Available after your first exchange.</p>
       )}
       {stale && !busy && (
@@ -268,7 +253,10 @@ export function AnalysisPanel({ session }: { session: DebateSession }) {
       <div className="mt-6 border-t border-line pt-4">
         <Toggle
           pressed={liveFeedback}
-          onChange={(on) => settingsStore.update((s) => ({ ...s, liveFeedback: on }))}
+          onChange={(on) => {
+            settingsStore.update((s) => ({ ...s, liveFeedback: on }));
+            refreshLiveNotes(session.id);
+          }}
         >
           Analyse after every reply
         </Toggle>

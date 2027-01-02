@@ -94,10 +94,14 @@ export const openRouterProvider: Provider = async (request) => {
   if (keys.length === 0) throw new ApiError('not_configured', 'no API keys');
   let keyIndex = Math.floor(Math.random() * keys.length);
   const model = modelFor(request.tier);
-  const attempts = Math.max(MAX_ATTEMPTS, keys.length);
-  let lastError = new ApiError('provider_unavailable', 'no attempt made');
+  const tried = new Set<number>();
+  const rejected = new Set<number>();
+  /** What to report. One rejected key says little while another may work again soon. */
+  let failure: ApiError | undefined;
 
-  for (let attempt = 1; attempt <= attempts; attempt++) {
+  // Ends by itself: each pass returns, moves to an untried key or counts towards MAX_ATTEMPTS.
+  for (let attempt = 1; ; attempt++) {
+    tried.add(keyIndex);
     const remaining = request.deadline - Date.now();
     if (remaining < 3_000) break;
     const started = Date.now();
@@ -144,7 +148,7 @@ export const openRouterProvider: Provider = async (request) => {
       });
       return content;
     } catch (e) {
-      lastError =
+      const error =
         e instanceof ApiError
           ? e
           : e instanceof DOMException && (e.name === 'TimeoutError' || e.name === 'AbortError')
@@ -156,21 +160,26 @@ export const openRouterProvider: Provider = async (request) => {
         feature: request.feature,
         model,
         attempt,
-        code: lastError.code,
-        detail: lastError.detail,
+        code: error.code,
+        detail: error.detail,
         latencyMs: Date.now() - started,
       });
-      const rotates =
-        lastError.code === 'provider_rate_limited' || lastError.code === 'not_configured';
-      if (rotates && keys.length > 1 && attempt < keys.length) {
-        keyIndex = (keyIndex + 1) % keys.length;
-        continue;
+      if (!failure || error.code !== 'not_configured') failure = error;
+      if (error.code === 'not_configured') rejected.add(keyIndex);
+
+      if (error.code === 'provider_rate_limited' || error.code === 'not_configured') {
+        const untried = keys.findIndex((_, i) => !tried.has(i));
+        if (untried !== -1) {
+          keyIndex = untried;
+          continue;
+        }
       }
       const transient =
-        lastError.code === 'provider_unavailable' || lastError.code === 'provider_rate_limited';
+        failure.code === 'provider_unavailable' || failure.code === 'provider_rate_limited';
       if (!transient || attempt >= MAX_ATTEMPTS) break;
+      if (rejected.has(keyIndex)) keyIndex = keys.findIndex((_, i) => !rejected.has(i));
       await sleep(400 * 2 ** (attempt - 1) + Math.random() * 300);
     }
   }
-  throw lastError;
+  throw failure ?? new ApiError('provider_unavailable', 'no time left');
 };

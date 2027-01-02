@@ -49,11 +49,11 @@ function turnSection(r: DebateTurnRequest): string {
       return `Formal Oxford-style debate. ${jobs[r.stageId] ?? ''} Stay in this round: do not skip ahead or announce other rounds.${speaker}`;
     }
     case 'devils_advocate':
-      return `Devil's advocate. Argue against the user's declared position with the strongest defensible case, whatever you would otherwise think. Never misstate their view to make it easier to attack.${
+      return `Devil's advocate. ${
         r.sidesSwapped
-          ? " The sides have been swapped: you now defend the user's original declared position, and the user argues against it."
-          : ''
-      }${speaker}`;
+          ? 'The sides have been swapped for practice. You now defend the position given as userPosition, and the user argues against it. Any earlier replies of yours that argued the other way were for the previous side.'
+          : "Argue against the user's declared position."
+      } Make the strongest defensible case, whatever you would otherwise think. Never misstate their view to make it easier to attack.${speaker}`;
     case 'steelman':
       if (r.intent === 'open') {
         return `Present one clear argument on the topic that the user will have to restate: a conclusion, two or three distinct reasons, and the assumption they rest on. ${

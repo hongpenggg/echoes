@@ -6,7 +6,7 @@ import { ButtonLink, EmptyState, Page, Section } from '../components/ui/index.js
 import { getScenario, SCENARIOS } from '../content/scenarios/index.js';
 import type { ScenarioRun } from '../domain/scenario.js';
 import { useStore } from '../services/persistence/store.js';
-import { scenarioStore } from '../services/scenarios.js';
+import { MAX_RUNS, scenarioStore } from '../services/scenarios.js';
 
 function Catalogue() {
   const runs = [...useStore(scenarioStore)].sort((a, b) => b.updatedAt - a.updatedAt);
@@ -48,7 +48,13 @@ function Catalogue() {
       </ul>
       <Section title="Your runs">
         {runs.length > 0 ? (
-          <RunList runs={runs} />
+          <>
+            <RunList runs={runs} />
+            <p className="measure mt-4 text-sm text-mist">
+              Echoes keeps up to {MAX_RUNS} runs. Beyond that the oldest finished ones are removed,
+              never unfinished ones.
+            </p>
+          </>
         ) : (
           <p className="measure text-mist">
             Nothing here yet. Runs you start are saved in this browser, so you can leave and come

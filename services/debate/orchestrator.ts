@@ -4,7 +4,7 @@
  * stored session; they hold no debate logic of their own.
  */
 import { useSyncExternalStore } from 'react';
-import type { RestatementJudgement } from '../../domain/analysis.js';
+import type { ReasoningFlag, RestatementJudgement } from '../../domain/analysis.js';
 import {
   advance,
   canSend,
@@ -21,6 +21,7 @@ import {
 } from '../../domain/session.js';
 import { toRequestError, RequestError } from '../apiClient.js';
 import { draftStore, getSession, setDraft, updateSession } from '../sessions.js';
+import { settingsStore } from '../settings.js';
 import { debateApi } from './debateClient.js';
 
 /**
@@ -28,26 +29,30 @@ import { debateApi } from './debateClient.js';
  * reply still arrives, and can be seen arriving, after the user changes page.
  */
 export type TurnStatus = { state: 'waiting' } | { state: 'failed'; error: RequestError };
-const statuses = new Map<string, TurnStatus>();
+const replies = new Map<string, TurnStatus>();
+/** The same for the notes beside a debate, which may be made while they are out of view. */
+const notes = new Map<string, TurnStatus>();
 const statusListeners = new Set<() => void>();
 
-function setStatus(sessionId: string, status: TurnStatus | undefined): void {
-  if (status) statuses.set(sessionId, status);
-  else statuses.delete(sessionId);
+function put(board: Map<string, TurnStatus>, id: string, status: TurnStatus | undefined): void {
+  if (status) board.set(id, status);
+  else board.delete(id);
   statusListeners.forEach((l) => l());
 }
+const setStatus = (id: string, status: TurnStatus | undefined) => put(replies, id, status);
 
-export function useTurnStatus(sessionId: string): TurnStatus | undefined {
-  return useSyncExternalStore(
-    (listener) => {
-      statusListeners.add(listener);
-      return () => statusListeners.delete(listener);
-    },
-    () => statuses.get(sessionId),
-  );
-}
+const subscribe = (listener: () => void) => {
+  statusListeners.add(listener);
+  return () => statusListeners.delete(listener);
+};
 
-const isWaiting = (sessionId: string) => statuses.get(sessionId)?.state === 'waiting';
+export const useTurnStatus = (sessionId: string): TurnStatus | undefined =>
+  useSyncExternalStore(subscribe, () => replies.get(sessionId));
+
+export const useNotesStatus = (sessionId: string): TurnStatus | undefined =>
+  useSyncExternalStore(subscribe, () => notes.get(sessionId));
+
+const isWaiting = (sessionId: string) => replies.get(sessionId)?.state === 'waiting';
 
 const newMessage = (fields: Omit<DebateMessage, 'id' | 'timestamp'>): DebateMessage => ({
   id: crypto.randomUUID(),
@@ -94,6 +99,7 @@ export async function sendMessage(
     text: content,
     intent,
     stageId: session.progress.stageId,
+    ...(session.progress.sidesSwapped ? { sidesSwapped: true } : {}),
   });
   updateSession(sessionId, (s) => ({ ...s, messages: [...s.messages, message] }));
   if (!INTENT_MESSAGES[intent]) setDraft(sessionId, '');
@@ -131,6 +137,7 @@ async function requestReply(sessionId: string, message: DebateMessage): Promise<
     if (message.intent === 'restate') {
       await judgeRestatement(session, message);
       setStatus(sessionId, undefined);
+      refreshLiveNotes(sessionId);
       return;
     }
     const reply = await debateApi.turn(session, message);
@@ -155,6 +162,7 @@ async function requestReply(sessionId: string, message: DebateMessage): Promise<
       };
     });
     setStatus(sessionId, undefined);
+    refreshLiveNotes(sessionId);
   } catch (e) {
     setStatus(sessionId, { state: 'failed', error: toRequestError(e) });
   }
@@ -238,10 +246,58 @@ export async function evaluateSession(sessionId: string, signal?: AbortSignal): 
   updateSession(sessionId, (s) => ({ ...s, evaluation: { ...evaluation, evaluatedAt } }));
 }
 
-export async function analyzeSession(sessionId: string, signal?: AbortSignal): Promise<void> {
-  const createdAt = Date.now();
-  const analysis = await debateApi.analyze(requireSession(sessionId), signal);
-  updateSession(sessionId, (s) => ({ ...s, analysis: { ...analysis, createdAt } }));
+/** True when there is a reply that the notes do not cover yet. */
+export function notesDue(session: DebateSession): boolean {
+  const last = session.messages.at(-1);
+  return (
+    canEvaluate(session) && last?.role !== 'user' && session.analysis?.throughMessageId !== last?.id
+  );
+}
+
+/** What the user said about a note still holds when the same note comes back. */
+function keepVerdicts(flags: ReasoningFlag[], before: ReasoningFlag[] = []): ReasoningFlag[] {
+  return flags.map((f) => {
+    const same = before.find(
+      (b) =>
+        b.userVerdict &&
+        b.pattern === f.pattern &&
+        b.evidence.messageId === f.evidence.messageId &&
+        (b.evidence.excerpt.includes(f.evidence.excerpt) ||
+          f.evidence.excerpt.includes(b.evidence.excerpt)),
+    );
+    return same ? { ...f, userVerdict: same.userVerdict } : f;
+  });
+}
+
+/** Makes or updates the notes. Runs on even if the user closes the panel. */
+export async function updateNotes(sessionId: string): Promise<void> {
+  if (notes.get(sessionId)?.state === 'waiting') return;
+  const session = getSession(sessionId);
+  if (!session) return;
+  put(notes, sessionId, { state: 'waiting' });
+  try {
+    const createdAt = Date.now();
+    const analysis = await debateApi.analyze(session);
+    updateSession(sessionId, (s) => ({
+      ...s,
+      analysis: { ...analysis, createdAt, flags: keepVerdicts(analysis.flags, s.analysis?.flags) },
+    }));
+    put(notes, sessionId, undefined);
+  } catch (e) {
+    put(notes, sessionId, { state: 'failed', error: toRequestError(e) });
+    return;
+  }
+  // Another reply may have arrived in the meantime.
+  if (getSession(sessionId)?.messages.at(-1)?.id !== session.messages.at(-1)?.id) {
+    refreshLiveNotes(sessionId);
+  }
+}
+
+/** For "Analyse after every reply". */
+export function refreshLiveNotes(sessionId: string): void {
+  const session = getSession(sessionId);
+  if (session?.status !== 'active' || !settingsStore.get().liveFeedback) return;
+  if (notesDue(session)) void updateNotes(sessionId);
 }
 
 export async function mapSession(sessionId: string, signal?: AbortSignal): Promise<void> {

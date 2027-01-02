@@ -109,6 +109,8 @@ export const transcriptMessageSchema = z.strictObject({
   id: idSchema,
   speaker: z.enum(['user', 'opponent', 'moderator']),
   content: text(LIMITS.replyChars),
+  /** Written while the user argued the side opposite to `position`. */
+  sidesSwapped: z.boolean().optional(),
 });
 export type TranscriptMessage = z.infer<typeof transcriptMessageSchema>;
 

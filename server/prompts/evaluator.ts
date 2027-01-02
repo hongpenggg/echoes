@@ -25,7 +25,12 @@ function header(r: TranscriptRequest, index: TranscriptIndex): string {
     userPosition: r.position,
     earlierMessagesOmitted: r.truncated,
   })}
-${untrusted('transcript', index.lines)}`;
+${
+  r.messages.some((m) => m.sidesSwapped)
+    ? `The exercise let the user swap sides. In messages marked "side", they argue against their declared position on purpose. Judge those as a case for that side, never as a contradiction, a concession or a change of mind.
+`
+    : ''
+}${untrusted('transcript', index.lines)}`;
 }
 
 export function evaluationPrompt(r: TranscriptRequest, index: TranscriptIndex) {

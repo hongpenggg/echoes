@@ -109,4 +109,35 @@ describe('prompts', () => {
     }
     expect(opponentSystemPrompt(turn, getThinker('socrates')!, [])).toContain('399 BCE');
   });
+
+  it('gives one clear order on sides, before and after a swap', () => {
+    const order = "Argue against the user's declared position.";
+    const settings = { ...turn, format: 'devils_advocate' as const, stageId: 'contest' };
+    const prompt = (sidesSwapped: boolean) =>
+      opponentSystemPrompt({ ...settings, sidesSwapped }, getThinker('socrates')!, []);
+    expect(prompt(false)).toContain(order);
+    expect(prompt(true)).not.toContain(order);
+    expect(prompt(true)).toContain('You now defend the position');
+  });
+
+  it('tells the reviewer that swapped messages are not contradictions', () => {
+    const messages = [
+      { id: 'a', speaker: 'user' as const, content: 'For.' },
+      { id: 'b', speaker: 'user' as const, content: 'Against.', sidesSwapped: true },
+    ];
+    const build = (used: typeof messages) =>
+      evaluationPrompt(
+        {
+          sessionId: 's1',
+          topic: 'T',
+          format: 'devils_advocate',
+          messages: used,
+          truncated: false,
+        },
+        new TranscriptIndex(used),
+      )[1]!.content;
+    expect(build(messages)).toContain('never as a contradiction');
+    expect(count(build(messages), 'opposite of userPosition')).toBe(1);
+    expect(build(messages.slice(0, 1))).not.toContain('swap');
+  });
 });

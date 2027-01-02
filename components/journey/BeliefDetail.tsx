@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Trash2 } from 'lucide-react';
 import { useNavigate } from 'react-router';
 import type { BeliefRecord } from '../../domain/journal.js';
-import { deleteBelief, setRevisit } from '../../services/journal.js';
+import { beliefStore, deleteBelief, setRevisit } from '../../services/journal.js';
 import { Button, ConfirmDialog, TextField } from '../ui/index.js';
 import { BeliefTimeline } from './BeliefTimeline.js';
 import { fromDateInput, longDate, toDateInput } from './dates.js';
@@ -13,6 +13,8 @@ export function BeliefDetail({ belief }: { belief: BeliefRecord }) {
   const navigate = useNavigate();
   const [revising, setRevising] = useState(false);
   const [deleting, setDeleting] = useState(false);
+  const saved = belief.revisitAt ? toDateInput(belief.revisitAt) : '';
+  const [date, setDate] = useState(saved);
   const due = belief.revisitAt !== undefined && belief.revisitAt <= now;
 
   return (
@@ -22,7 +24,15 @@ export function BeliefDetail({ belief }: { belief: BeliefRecord }) {
 
       <div className="mt-6">
         {revising ? (
-          <RevisionForm belief={belief} onDone={() => setRevising(false)} />
+          <RevisionForm
+            belief={belief}
+            onDone={() => {
+              setRevising(false);
+              // The form can set a new date.
+              const revisitAt = beliefStore.get().find((b) => b.id === belief.id)?.revisitAt;
+              setDate(revisitAt ? toDateInput(revisitAt) : '');
+            }}
+          />
         ) : (
           <Button onClick={() => setRevising(true)}>Add where you stand now</Button>
         )}
@@ -33,8 +43,14 @@ export function BeliefDetail({ belief }: { belief: BeliefRecord }) {
         <TextField
           label="Look at it again on"
           type="date"
-          value={belief.revisitAt ? toDateInput(belief.revisitAt) : ''}
-          onChange={(e) => setRevisit(belief.id, fromDateInput(e.target.value))}
+          value={date}
+          onChange={(e) => {
+            setDate(e.target.value);
+            const revisitAt = fromDateInput(e.target.value);
+            if (revisitAt) setRevisit(belief.id, revisitAt);
+          }}
+          // A half-typed date is not kept: the field goes back to what is saved.
+          onBlur={() => setDate(saved)}
           hint={
             belief.revisitAt
               ? due
@@ -49,7 +65,10 @@ export function BeliefDetail({ belief }: { belief: BeliefRecord }) {
             variant="quiet"
             size="sm"
             className="mt-2 -ml-3"
-            onClick={() => setRevisit(belief.id, undefined)}
+            onClick={() => {
+              setRevisit(belief.id, undefined);
+              setDate('');
+            }}
           >
             Remove the date
           </Button>

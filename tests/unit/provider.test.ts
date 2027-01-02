@@ -71,6 +71,26 @@ describe('openRouter provider', () => {
     expect(fetch).toHaveBeenCalledTimes(3);
   });
 
+  it('still reaches an untried key after retries on the first', async () => {
+    vi.stubEnv('OPENROUTER_API_KEY_3', '');
+    const { keys } = stub(status(500), status(429), ok());
+    expect((await run()).value).toBe('{"a":1}');
+    expect(keys).toEqual(['k1', 'k1', 'k2']);
+  });
+
+  it('goes back to a busy key when the other one is revoked', async () => {
+    vi.stubEnv('OPENROUTER_API_KEY_3', '');
+    const { keys } = stub(status(429), status(401), ok());
+    expect((await run()).value).toBe('{"a":1}');
+    expect(keys).toEqual(['k1', 'k2', 'k1']);
+  });
+
+  it('reports the busy key, not the revoked one', async () => {
+    vi.stubEnv('OPENROUTER_API_KEY_3', '');
+    stub(status(429), status(401), status(429));
+    expect((await run()).code).toBe('provider_rate_limited');
+  });
+
   it('does not retry a single rejected key', async () => {
     vi.stubEnv('OPENROUTER_API_KEY_2', '');
     vi.stubEnv('OPENROUTER_API_KEY_3', '  ');

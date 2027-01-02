@@ -3,7 +3,6 @@ import { NotebookPen, Pencil, Trash2 } from 'lucide-react';
 import { LIMITS } from '../../domain/limits.js';
 import type { DebateAnnotation } from '../../domain/session.js';
 import { addNote, deleteNote, editNote } from '../../services/annotations.js';
-import { useStore } from '../../services/persistence/store.js';
 import { draftStore, setDraft } from '../../services/sessions.js';
 import { Button, ConfirmDialog, TextArea } from '../ui/index.js';
 
@@ -18,7 +17,8 @@ function Editor({
   onSave: (text: string) => void;
   onClose: () => void;
 }) {
-  const text = useStore(draftStore)[draftKey] ?? initial;
+  // Held here because an emptied field is a choice, while an empty draft is not stored.
+  const [text, setText] = useState(() => draftStore.get()[draftKey] ?? initial);
   const close = () => {
     setDraft(draftKey, '');
     onClose();
@@ -40,7 +40,10 @@ function Editor({
         // The field appears because the user asked to write in it.
         // eslint-disable-next-line jsx-a11y/no-autofocus
         autoFocus
-        onChange={(e) => setDraft(draftKey, e.target.value)}
+        onChange={(e) => {
+          setText(e.target.value);
+          setDraft(draftKey, e.target.value);
+        }}
       />
       <div className="flex gap-2">
         <Button type="submit" size="sm" disabled={!text.trim()}>
@@ -66,12 +69,11 @@ export function Notes({
   notes: readonly DebateAnnotation[];
   active: boolean;
 }) {
-  const drafts = useStore(draftStore);
   const addKey = `${sessionId}:note:${messageId}`;
   const [editing, setEditing] = useState<string>();
-  const [adding, setAdding] = useState(false);
+  const [adding, setAdding] = useState(() => addKey in draftStore.get());
   const [removing, setRemoving] = useState<string>();
-  const open = active && (adding || addKey in drafts);
+  const open = active && adding;
 
   return (
     <div className="measure space-y-3">

@@ -45,5 +45,7 @@ describe('revisit dates', () => {
   it('round-trips a date input as a local day', () => {
     expect(toDateInput(fromDateInput('2027-03-09')!)).toBe('2027-03-09');
     expect(fromDateInput('')).toBeUndefined();
+    // What a browser reports halfway through typing 2027.
+    expect(fromDateInput('0202-03-09')).toBeUndefined();
   });
 });

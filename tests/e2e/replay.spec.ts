@@ -15,6 +15,13 @@ test('replay a debate, keep a note and rewrite an argument', async ({ page }) =>
   await page.getByRole('button', { name: 'Add a note' }).click();
   await page.getByLabel('Your note').fill('Ask what an appeal assumes.');
   await page.getByRole('button', { name: 'Save note' }).click();
+
+  // Emptying a saved note must not bring the old words back.
+  await page.getByRole('button', { name: 'Edit note' }).click();
+  await page.getByLabel('Your note').fill('');
+  await expect(page.getByLabel('Your note')).toHaveValue('');
+  await page.getByLabel('Your note').fill('Ask what an appeal assumes.');
+  await page.getByRole('button', { name: 'Save note' }).click();
   await page.reload();
   await expect(page.getByText('Ask what an appeal assumes.')).toBeVisible();
   await expectAccessible(page);

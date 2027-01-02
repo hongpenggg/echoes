@@ -49,6 +49,13 @@ test('a position is recorded, revised and deleted', async ({ page }) => {
   await page.getByRole('button', { name: 'Add to the timeline' }).click();
   await expect(page.getByRole('heading', { name: 'Where you started' })).toBeVisible();
   await expect(page.getByText('Latest')).toBeVisible();
+
+  // Typed key by key: a half-typed year must not be saved or reset the field.
+  const revisit = page.getByLabel('Look at it again on');
+  await revisit.click({ position: { x: 20, y: 20 } });
+  await page.keyboard.type('05012099', { delay: 40 });
+  await expect(revisit).toHaveValue('2099-05-01');
+  await expect(page.getByText(/listed on your overview from/)).toBeVisible();
   await checkLayout(page);
   await page.getByRole('button', { name: 'Delete this question' }).click();
   await page.getByRole('button', { name: 'Delete', exact: true }).click();

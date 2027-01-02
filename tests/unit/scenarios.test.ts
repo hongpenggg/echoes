@@ -6,6 +6,7 @@ import * as modern from '../../content/sources/modern.js';
 import * as own from '../../content/sources/scenarios.js';
 import { getThinker } from '../../content/thinkers/index.js';
 import { sourceRecordSchema } from '../../domain/library.js';
+import { MAX_RUNS, scenarioStore, startRun } from '../../services/scenarios.js';
 import { outcomeFor, scenarioSchema, type Scenario } from '../../domain/scenario.js';
 
 const sources = [...ancient.SOURCES, ...modern.SOURCES, ...own.SOURCES];
@@ -63,5 +64,31 @@ describe.each(SCENARIOS)('$id', (scenario) => {
       runsOf(scenario).map((choices) => outcomeFor(scenario, { choices }).id),
     );
     expect([...reached].sort()).toEqual(scenario.outcomes.map((o) => o.id).sort());
+  });
+});
+
+describe('saved runs', () => {
+  const fill = (completedAt?: number) =>
+    scenarioStore.set(
+      Array.from({ length: MAX_RUNS }, (_, i) => ({
+        ...startRun(SCENARIOS[0]!),
+        id: `run-${i}`,
+        updatedAt: i,
+        completedAt,
+      })),
+    );
+
+  it('makes room by dropping the oldest finished run', () => {
+    fill(1);
+    startRun(SCENARIOS[0]!);
+    const ids = scenarioStore.get().map((r) => r.id);
+    expect(ids).toHaveLength(MAX_RUNS);
+    expect(ids).not.toContain('run-0');
+  });
+
+  it('never drops an unfinished run', () => {
+    fill();
+    startRun(SCENARIOS[0]!);
+    expect(scenarioStore.get()).toHaveLength(MAX_RUNS + 1);
   });
 });
